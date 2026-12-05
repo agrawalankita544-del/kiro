@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var v='b';try{var h=(location.hash.match(/v=([abc])/)||[])[1];v=h||localStorage.getItem('kiroV')||'b'}catch(e){}document.documentElement.setAttribute('data-v',v)})()</script>
+<title>KIRO — Return back to your body</title>
+<style>
+/* VOICE: a contemporary exhibition of an identity — calm wall texts, the work at the right scale, nothing performing.
+   IDEA: one continuous reading from the studio, to the body, to the K, to the K in the world.
+   PICTURE: KIRO's own photography, posture studies and marks; bodies are never cropped.
+   COLOUR and TYPE: cream #f9f3ee, brown #713724, ink #111, one dark room #141110, orange only where the deck draws on bodies.
+     General Sans for everything; Gambarino only as the KIRO title (opening bar and fin); Jomhuria in the lockup; Noto Sans Kannada.
+   LAYOUT: 12-column grid, one margin, one gutter; every section opens with the same ruled header (label in cols 1–3, title from col 4);
+     section bodies vary in scale and density; heights come from content. PASS 01: static — no motion. */
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-Variable.woff2) format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url(fonts/GeneralSans-VariableItalic.woff2) format("woff2");font-weight:200 700;font-style:italic;font-display:swap}
+@font-face{font-family:Jomhuria;src:url(fonts/jomhuria-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Sans Kannada";src:url(fonts/noto-sans-kannada-kannada-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC;font-display:swap}
+:root{
+ --cream:#f9f3ee;--paper:#f3ebe3;--brown:#713724;--ink:#111;--dark:#141110;--orange:#e5763a;--mute:#6b5d55;--rule:rgba(17,17,17,.16);
+ --m:clamp(20px,4.4vw,80px);--gut:clamp(12px,1.6vw,28px);--max:1680px;
+ --sec:clamp(72px,8.5vw,148px);   /* space between sections */
+ --gap:clamp(28px,3.4vw,60px);    /* header → body */
+ --h2:clamp(28px,2.7vw,48px);--lead:clamp(19px,1.5vw,26px);--body:clamp(16px,1.08vw,18px);
+ --ease:cubic-bezier(.2,.8,.2,1);--gs:"General Sans",system-ui,sans-serif;--kn:"Noto Sans Kannada","General Sans",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--body)/1.55 var(--gs);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,p,figure,dl,dd,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+em{font-style:normal;color:var(--brown)}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+.lab{font-size:12px;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cap{font-size:13px;line-height:1.45;color:var(--mute);margin-top:10px}
+.cap b{font-weight:500;color:var(--ink)}
+.lead{font-size:var(--lead);line-height:1.38}
+h2{font-weight:500;font-size:var(--h2);line-height:1.06;letter-spacing:-.015em}
+h3{font-weight:500;font-size:clamp(20px,1.5vw,26px);line-height:1.15;letter-spacing:-.01em}
+.kn{font-family:var(--kn);color:var(--brown)}
+.mk{fill:currentColor}
+section{padding-top:var(--sec)}
+/* the ruled section header: identical everywhere */
+.sh{border-top:1px solid var(--ink);padding-top:16px;margin-bottom:var(--gap);row-gap:0}
+.sh .lab{grid-column:1/-1;margin-bottom:clamp(14px,1.6vw,24px)}
+.sh h2{grid-column:1/10;max-width:22em}
+.sh .lead{grid-column:1/9;max-width:38em;margin-top:clamp(12px,1.2vw,18px);color:#2a2421}
+.dark .sh{border-color:rgba(249,243,238,.7)}
+.dark .sh .lab{color:#b9aca3}
+.dark .sh .lead{color:#e6dcd3}
+@media(max-width:820px){.g{grid-template-columns:repeat(4,minmax(0,1fr))}.sh .lab,.sh h2,.sh .lead{grid-column:1/-1}.sh .lab{padding-top:0}}
+/* top bar */
+.bar{position:fixed;left:0;right:0;top:0;z-index:20;background:rgba(249,243,238,.94);border-bottom:1px solid var(--rule);transform:translateY(-101%);transition:transform .6s var(--ease)}
+.bar.show{transform:none}
+#barK{display:inline-block;margin-left:12px;transform-origin:60% 95%}
+#barK svg{height:20px;width:auto;fill:var(--brown)}
+.bar .l{display:flex;align-items:center}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:20px}
+.bar .gk{height:18px;width:auto;fill:var(--brown)}
+.bar nav{display:flex;gap:clamp(14px,2vw,32px);font-size:13px}
+.bar nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink)}
+@media(max-width:820px){.bar nav{display:none}}
+/* lockup */
+.lock{display:inline-flex;align-items:center;color:var(--brown)}
+.lock svg{height:1.15em;width:auto;fill:currentColor;overflow:visible;display:block}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* motion: reveals are opacity + a short rise, once; nothing loops */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.feel .bleed img{transform:scale(1.08) translateY(var(--py,0px));will-change:transform}
+.kk .draw .kg{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.3,1.4,.5,1),opacity .8s var(--ease)}
+.js .kk .draw:not(.in) .kg{transform:rotate(-9deg) translateY(14px);opacity:0}
+.kk .draw .cm path{stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease) .3s}
+.js .kk .draw:not(.in) .cm path{stroke-dashoffset:100}
+.refine .steps figure{transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .refine .steps:not(.in) figure{opacity:0;transform:translateY(18px)}
+.refine .steps figure:nth-child(2){transition-delay:.15s}.refine .steps figure:nth-child(3){transition-delay:.3s}
+.rm .hero{height:auto}.rm .hero .stage{position:relative}.rm .hplate,.rm .hcap,.rm .hend{display:none}
+.rm .seq{height:auto}.rm .seq .stage{position:relative;height:100svh}.rm .seq .c img{opacity:1;filter:none;transform:none}.rm .seq .c .w{clip-path:none!important;opacity:1!important;transform:none!important}.rm .seq .c .w{clip-path:none!important;opacity:1!important;transform:none!important}.rm .seq .c .w{color:var(--ink)}
+.rm .bar{transform:none}
+</style>
+<style>
+/* ===== three craft variations of one direction ===== */
+/* A · Editorial — wider margins, more content per frame, framed images, calmer pacing */
+[data-v=a]{--m:clamp(24px,7vw,132px);--sec:clamp(84px,9vw,150px);--gap:clamp(28px,3vw,52px)}
+[data-v=a] .hero{height:840svh}
+
+[data-v=a] .mood .m1{grid-column:1/5}[data-v=a] .mood .rt{grid-column:5/13}
+[data-v=a] .mood .rb{grid-template-columns:1fr 1fr;max-width:72%}
+[data-v=a] .world .grid,[data-v=a] .alt .apps,[data-v=a] .alt .study,[data-v=a] .colour .grid{max-width:1180px;margin-inline:auto}
+[data-v=a] .alt .study{max-width:1000px;margin-inline:auto}
+[data-v=a] .tag .posters{max-width:1080px;margin-inline:auto}
+/* B · Cinematic — full-bleed dancer, softer, longer hand-offs, gentle depth */
+[data-v=b] .hero{height:960svh}
+/* C · Gallery — denser; every image group readable inside one viewport */
+[data-v=c]{--m:clamp(20px,4vw,64px);--sec:clamp(60px,6vw,104px);--gap:clamp(22px,2.4vw,40px)}
+[data-v=c] .hero{height:780svh}
+
+[data-v=c] .mood{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,min(34svh,330px));gap:var(--gut)}
+[data-v=c] .mood .m1{grid-column:1/4;grid-row:1/3}
+[data-v=c] .mood .rt,[data-v=c] .mood .row2{display:contents}
+[data-v=c] .mood .q{grid-column:4/7;grid-row:1;align-self:start}
+[data-v=c] .mood .q p:first-child{font-size:clamp(20px,1.6vw,28px)}
+[data-v=c] .mood .rt>span{display:none}
+[data-v=c] .mood .rb{display:contents}
+[data-v=c] .mood figure{position:relative;min-height:0;display:flex;flex-direction:column}
+[data-v=c] .mood figure img{flex:1;min-height:0;height:100%;object-fit:cover;object-position:50% 30%}
+[data-v=c] .mood .rb figure:nth-child(1){grid-column:7/10;grid-row:1}
+[data-v=c] .mood .rb figure:nth-child(2){grid-column:10/13;grid-row:1}
+[data-v=c] .mood .row2 figure:nth-child(1){grid-column:4/7;grid-row:2}
+[data-v=c] .mood .row2 figure:nth-child(2){grid-column:7/10;grid-row:2}
+[data-v=c] .mood .row2 figure:nth-child(3){grid-column:10/13;grid-row:2}
+[data-v=c] .world .grid{row-gap:var(--gut)}
+[data-v=c] .world figure img{height:var(--h,clamp(160px,16vw,260px));object-fit:cover;object-position:0 100%}
+[data-v=c] .world .w-ext{grid-column:1/8;--h:clamp(220px,23vw,360px)}[data-v=c] .world .w-rec{grid-column:8/13;--h:clamp(220px,23vw,360px)}
+[data-v=c] .world .w-side{display:contents}
+[data-v=c] .world .w-side figure:nth-child(1){grid-column:1/5}[data-v=c] .world .w-side figure:nth-child(2){grid-column:5/9}
+[data-v=c] .world .w-wel{grid-column:9/13}
+[data-v=c] .world .w-stu{grid-column:1/7}
+[data-v=c] .world .w-signs{grid-column:7/13;display:block}
+[data-v=c] .world .w-signs .two{grid-template-columns:1fr 1fr}
+[data-v=c] .alt .study{max-width:860px;margin-inline:auto}
+[data-v=c] .alt .apps{grid-template-columns:repeat(5,minmax(0,1fr))}
+[data-v=c] .alt .apps figure,[data-v=c] .alt .apps figure.full{grid-column:span 1}
+[data-v=c] .alt .apps img{aspect-ratio:4/3;object-fit:cover;object-position:0 100%}
+[data-v=c] .tag .posters figure{grid-column:span 3}[data-v=c] .tag .posters{justify-content:center}
+[data-v=c] .tag .posters figure:first-child{grid-column:2/5}
+[data-v=c] .kk .draw svg{max-height:56svh}
+@media(max-width:820px){[data-v=c] .mood{grid-template-columns:1fr 1fr;grid-template-rows:none}[data-v=c] .mood>*,[data-v=c] .mood figure{grid-column:auto!important;grid-row:auto!important}[data-v=c] .mood .q{grid-column:1/-1!important}[data-v=c] .mood figure img{aspect-ratio:4/5}
+ [data-v=c] .world .grid>*,[data-v=c] .world figure{grid-column:1/-1!important}[data-v=c] .world figure img{height:auto;aspect-ratio:auto}[data-v=c] .alt .apps{grid-template-columns:1fr 1fr}[data-v=c] .tag .posters figure{grid-column:span 2!important}}
+/* the switch */
+.vsw{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(20,17,16,.86);backdrop-filter:blur(8px);font-size:12px}
+.vsw button{all:unset;cursor:pointer;color:#cbbdb2;padding:8px 12px;border-radius:999px;min-height:20px;line-height:20px}
+.vsw button[aria-pressed=true]{background:#f9f3ee;color:#111}
+.vsw button:focus-visible{outline:2px solid #e5763a}
+@media(max-width:820px){.vsw{right:var(--m);top:12px;bottom:auto;font-size:11px;padding:3px}.vsw button{padding:4px 10px;min-height:18px;line-height:18px}.vsw button span{display:none}}
+</style>
+<style>
+/* ===== B · Cinematic — dense image groups as rounded tiles, each group inside one viewport ===== */
+[data-v=b] main .wrap,[data-v=b] .feel .stage,[data-v=b] .seq .stage{max-width:calc(1180px + 2*var(--m))}
+[data-v=b] .tile,[data-v=b] .mood figure,[data-v=b] .world figure,[data-v=b] .alt .apps figure{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#e9e0d7;isolation:isolate;transition:box-shadow 1s var(--ease),transform 1s var(--ease)}
+[data-v=b] .mood figure img,[data-v=b] .world figure img,[data-v=b] .alt .apps figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1.2s var(--ease)}
+[data-v=b] .mood figure figcaption,[data-v=b] .world figure figcaption{position:absolute;left:0;right:0;top:0;margin:0;padding:14px 16px 28px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,rgba(20,14,10,.42),rgba(20,14,10,0));opacity:.9;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-v=b] .world figure figcaption b{font-weight:500;color:#fff}
+@media(hover:hover){
+ [data-v=b] .mood figure:hover,[data-v=b] .world figure:hover,[data-v=b] .alt .apps figure:hover,[data-v=b] .tag .posters figure:hover img,[data-v=b] .colour figure:hover img{box-shadow:0 22px 44px -30px rgba(60,30,10,.5)}
+ [data-v=b] .mood figure:hover img,[data-v=b] .world figure:hover img,[data-v=b] .alt .apps figure:hover img{transform:scale(1.035);filter:saturate(1.06) brightness(1.03)}
+ [data-v=b] .mood figure:hover figcaption,[data-v=b] .world figure:hover figcaption{opacity:1;transform:translateY(2px)}
+}
+/* moodboard: a quote tile and six photographs, two rows, one viewport */
+[data-v=b] .mood{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:min(31svh,340px) min(27svh,300px);gap:14px}
+[data-v=b] .mood .rt,[data-v=b] .mood .rb,[data-v=b] .mood .row2{display:contents}
+[data-v=b] .mood .rt>span{display:none}
+[data-v=b] .mood .q{grid-column:1/5;grid-row:1;background:#efe7df;border-radius:16px;padding:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;justify-content:space-between}
+[data-v=b] .mood .q p:first-child{font-size:clamp(20px,1.7vw,28px)}
+[data-v=b] .mood .q .note{font-size:14px;color:#5b4c43;margin:0}
+[data-v=b] .mood .m1{grid-column:5/10;grid-row:1}
+[data-v=b] .mood .m1 img{object-position:50% 22%}
+[data-v=b] .mood .rb figure:nth-child(1){grid-column:10/13;grid-row:1}
+[data-v=b] .mood .rb figure:nth-child(2){grid-column:1/4;grid-row:2}
+[data-v=b] .mood .row2 figure:nth-child(1){grid-column:4/7;grid-row:2}
+[data-v=b] .mood .row2 figure:nth-child(2){grid-column:7/10;grid-row:2}
+[data-v=b] .mood .row2 figure:nth-child(3){grid-column:10/13;grid-row:2}
+[data-v=b] .mood .row2 figure img{object-position:50% 35%}
+/* applications: three rows of tiles */
+[data-v=b] .world .grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:auto;gap:14px}
+[data-v=b] .world figure img{height:var(--h);object-position:0 100%}
+[data-v=b] .world .w-wel figcaption{display:none}
+[data-v=b] .world .w-ext img{object-position:0 62%}
+[data-v=b] .world .w-ext{grid-column:1/8;--h:min(24svh,300px)}[data-v=b] .world .w-rec{grid-column:8/13;--h:min(24svh,300px)}
+[data-v=b] .world .w-side{display:contents}
+[data-v=b] .world .w-side figure{--h:min(19.5svh,230px)}
+[data-v=b] .world .w-side figure:nth-child(1){grid-column:1/5}[data-v=b] .world .w-side figure:nth-child(2){grid-column:5/9}
+[data-v=b] .world .w-wel{grid-column:9/13;--h:min(19.5svh,230px)}
+[data-v=b] .world .w-stu{grid-column:1/7;--h:min(19.5svh,230px)}
+[data-v=b] .world .w-signs{grid-column:7/13;display:block}
+[data-v=b] .world .w-signs .two{grid-template-columns:1fr 1fr;gap:14px}
+[data-v=b] .world .w-signs figure{--h:min(19.5svh,230px)}
+/* alternative applications, posters, colour */
+[data-v=b] .alt .study{max-width:1000px;margin-inline:auto}
+[data-v=b] .alt .study img{border-radius:16px}
+[data-v=b] .alt .apps{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+[data-v=b] .alt .apps figure,[data-v=b] .alt .apps figure.full{grid-column:span 1}
+[data-v=b] .alt .apps img{aspect-ratio:4/3;object-position:0 100%}
+[data-v=b] .tag .posters{gap:14px}
+[data-v=b] .tag .posters img,[data-v=b] .colour figure img{border-radius:16px;transition:box-shadow 1s var(--ease)}
+@media(max-width:820px){
+ [data-v=b] .mood{grid-template-columns:1fr 1fr;grid-template-rows:none}
+ [data-v=b] .mood>*,[data-v=b] .mood figure,[data-v=b] .mood .q{grid-column:auto!important;grid-row:auto!important}
+ [data-v=b] .mood .q{grid-column:1/-1!important}[data-v=b] .mood figure{aspect-ratio:4/5}
+ [data-v=b] .world .grid>*,[data-v=b] .world figure{grid-column:1/-1!important}[data-v=b] .world figure img{height:auto}
+ [data-v=b] .alt .apps{grid-template-columns:1fr 1fr}
+}
+.mood figure{position:relative;overflow:hidden}
+
+</style>
+</head>
+<body>
+
+<div class="vsw" role="group" aria-label="Variation"><button type="button" data-v="a">A<span> · Editorial</span></button><button type="button" data-v="b">B<span> · Cinematic</span></button><button type="button" data-v="c">C<span> · Gallery</span></button></div>
+<header class="bar"><div class="wrap">
+  <a class="l" href="#open" aria-label="KIRO, to the top"><svg class="gk" viewBox="0 0 191 70" role="img" aria-label="KIRO"><path d="M160.56 69.69C153.16 68.63 148.08 65.09 143.83 58.03C142.87 56.44 141.55 53.01 140.74 50.00C138.78 42.72 138.29 31.70 139.62 25.00C139.82 24.00 140.02 22.93 140.07 22.62C140.33 20.98 142.16 15.87 143.18 13.94C147.88 5.03 155.97 0.00 165.56 0.00C172.51 0.00 178.76 2.76 182.81 7.63C186.22 11.70 189.11 18.62 189.93 24.62C190.04 25.42 190.21 26.65 190.31 27.38C190.75 30.62 190.81 31.63 190.80 35.88C190.77 43.85 189.51 49.76 186.62 55.50C182.44 63.79 176.28 68.37 167.52 69.69C166.03 69.92 162.14 69.91 160.56 69.69ZM126.75 69.32C124.25 68.81 122.92 68.14 121.38 66.62C119.88 65.15 119.56 64.58 113.85 53.19C110.82 47.14 108.19 41.96 108.00 41.69C107.09 40.37 106.32 39.96 104.29 39.74C101.66 39.46 100.24 39.67 99.74 40.42C99.52 40.75 99.40 61.17 99.61 62.75C100.00 65.67 100.98 66.55 104.37 66.99C106.55 67.28 107.03 67.55 106.74 68.34C106.51 68.95 106.79 68.94 94.99 68.94C82.99 68.94 83.40 68.96 83.22 68.28C83.02 67.53 83.60 67.21 85.59 67.01C88.75 66.69 89.95 65.71 90.40 63.12C90.64 61.74 90.64 8.41 90.40 6.90C89.96 4.11 89.00 3.33 85.50 2.93C83.70 2.73 83.31 2.54 83.31 1.88C83.31 1.57 83.40 1.40 83.67 1.20C84.02 0.94 84.02 0.94 97.29 0.96C111.75 0.98 111.31 0.96 114.88 1.74C118.47 2.53 120.03 3.22 122.57 5.13C126.76 8.28 128.92 13.25 128.72 19.30C128.45 27.35 124.76 33.27 117.77 36.86C115.32 38.11 115.32 38.13 117.10 41.68C117.86 43.20 118.94 45.25 119.50 46.25C120.06 47.25 120.91 48.84 121.39 49.78C121.86 50.73 122.78 52.46 123.43 53.61C124.08 54.77 124.84 56.18 125.12 56.74C128.14 62.75 130.80 65.56 134.74 66.89C136.22 67.39 136.65 67.97 136.04 68.65C135.26 69.51 129.70 69.91 126.75 69.32ZM1.30 68.87C-0.19 68.43 0.42 67.32 2.26 67.11C6.40 66.65 7.48 65.74 7.76 62.44C7.90 60.75 7.90 9.15 7.75 7.56C7.48 4.48 6.34 3.30 3.33 2.98C0.82 2.72 0.38 2.54 0.38 1.80C0.37 0.94 2.10 0.83 13.94 0.91C21.80 0.96 21.83 0.97 22.11 1.58C22.41 2.25 21.87 2.66 20.35 2.92C17.89 3.35 17.13 4.25 16.87 7.06C16.66 9.30 16.77 33.22 16.99 33.65C17.50 34.64 18.28 33.90 21.72 29.12C22.05 28.68 24.37 25.56 26.88 22.19C36.31 9.55 36.72 8.98 37.54 7.27C38.32 5.64 38.33 4.74 37.55 3.87C37.12 3.41 35.92 2.88 35.29 2.88C34.61 2.87 33.92 2.21 34.05 1.68C34.24 0.94 34.22 0.94 42.44 0.94C50.49 0.94 50.57 0.94 50.86 1.57C51.19 2.30 50.77 2.64 49.03 3.07C45.21 4.02 41.32 7.17 37.66 12.28C37.21 12.92 36.21 14.28 35.44 15.31C31.84 20.14 28.28 25.00 27.90 25.62C27.24 26.71 27.33 27.00 29.50 30.75C30.34 32.21 38.58 46.66 41.72 52.19C42.30 53.22 43.19 54.77 43.69 55.62C44.18 56.48 45.14 58.14 45.81 59.31C49.72 66.10 51.05 67.07 56.44 67.06C61.06 67.05 62.57 66.26 63.03 63.62C63.26 62.28 63.26 7.92 63.03 6.47C62.65 4.05 61.49 3.22 58.05 2.88C56.25 2.70 55.59 2.34 55.81 1.63C56.04 0.92 55.69 0.94 67.69 0.94C79.60 0.94 79.21 0.92 79.46 1.57C79.74 2.31 79.08 2.71 77.28 2.88C74.35 3.15 73.13 3.91 72.47 5.87C72.19 6.69 72.19 6.69 72.15 33.81C72.13 51.13 72.16 61.44 72.24 62.32C72.55 65.78 73.55 66.62 77.98 67.11C79.55 67.28 80.11 68.00 79.21 68.68C78.69 69.06 35.42 69.09 34.83 68.71C33.81 68.05 34.41 67.25 36.06 67.07C37.36 66.92 38.06 66.67 38.48 66.20C39.51 65.01 39.43 64.81 33.75 55.25C32.85 53.73 32.21 52.63 29.52 48.04C28.61 46.47 27.18 44.03 26.35 42.62C25.53 41.22 24.29 39.09 23.60 37.91C21.52 34.32 21.43 34.31 19.00 37.56C16.57 40.81 16.82 39.28 16.77 50.94C16.73 62.13 16.80 63.90 17.32 64.96C17.86 66.08 18.88 66.72 20.61 67.05C22.20 67.34 22.71 68.03 21.83 68.68C21.48 68.94 21.42 68.94 11.58 68.96C5.94 68.97 1.52 68.93 1.30 68.87ZM167.69 66.63C177.08 65.53 182.10 55.47 181.39 39.20C181.14 33.46 180.79 29.48 180.36 27.53C180.30 27.24 180.16 26.39 180.06 25.66C179.77 23.58 178.28 18.19 177.38 15.94C174.14 7.86 169.35 3.52 163.42 3.28C156.59 3.01 152.03 7.09 149.83 15.44C149.11 18.16 149.07 18.50 148.69 23.31C148.16 29.99 149.12 42.78 150.51 47.56C150.65 48.04 150.84 48.83 150.94 49.31C151.57 52.31 153.95 57.92 155.62 60.36C158.74 64.91 163.08 67.17 167.69 66.63ZM107.47 36.87C113.09 35.95 116.72 32.97 118.26 28.05C119.80 23.10 119.32 15.35 117.18 10.90C114.53 5.38 110.66 3.00 104.33 3.00C100.74 3.00 100.00 3.51 99.63 6.17C99.41 7.80 99.45 35.64 99.68 36.18C99.86 36.62 100.17 36.85 100.81 37.02C101.31 37.15 106.47 37.04 107.47 36.87Z"/></svg><span id="barK" class="bk-w"><svg class="mk" viewBox="-4.0 6.6 211.4 222.9" aria-hidden="true"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/><circle cx="23" cy="139" r="23"/></svg></span></a>
+  <nav aria-label="Chapters"><a href="#what">The studio</a><a href="#who">People</a><a href="#idea">The identity</a><a href="#tagline">The brand</a><a href="#world">In the world</a></nav>
+</div></header>
+
+<main>
+<!-- ============ OPENING: one scroll — body → posture study → the dancer → the K ============ -->
+<style>
+.hero{height:1000svh;position:relative;padding:0}
+.hero .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--hb,#f9f3ee)}
+/* landing */
+.land{position:absolute;inset:0;z-index:4;pointer-events:none}
+.land .gk{position:absolute;left:var(--m);top:clamp(20px,3vh,36px);height:clamp(22px,2.2vw,36px);width:auto;fill:var(--brown)}
+.land .typed{position:absolute;z-index:2;left:max(var(--m),calc(50% - min(27vw,54svh)*1.02));top:calc(48% - min(27vw,54svh)*.66);font-size:clamp(17px,1.65vw,30px);line-height:1.35;color:var(--ink);white-space:pre;min-height:2.7em}
+.land .typed i{display:inline-block;width:.08em;height:1.05em;background:var(--brown);vertical-align:-.15em;margin-left:.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.land .word{position:absolute;left:0;right:0;top:48%;transform:translateY(-47%);text-align:center;font-weight:200;font-size:min(27vw,54svh);line-height:.8;letter-spacing:-.045em;color:var(--brown);white-space:nowrap;padding-left:2vw}
+.land .word b{font-weight:700}
+.land .fig{position:absolute;left:45%;bottom:9svh;height:min(70svh,52vw);transform:translateX(-50%);transform-origin:50% 100%}
+.land .fig img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 1.2vw .8vw rgba(60,30,15,.12))}
+.land .kn{position:absolute;right:var(--m);bottom:clamp(20px,3.4vh,40px);font-size:clamp(28px,3vw,52px)}
+.land .hint{position:absolute;left:var(--m);bottom:clamp(20px,3.4vh,40px);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+/* posture study */
+.istage{position:absolute;inset:0;max-width:var(--max);margin:0 auto;padding:calc(56px + clamp(16px,3vh,40px)) var(--m) clamp(20px,4vh,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;z-index:2}
+.istage .copy{grid-column:1/5;display:grid;gap:18px;opacity:0}
+.istage .copy p.b{color:#2a2421;max-width:30em}
+.istage .copy hr{border:0;border-top:1px solid var(--rule);margin:10px 0 4px;width:100%}
+.istage .copy .q{font-weight:500;font-size:clamp(22px,2vw,34px);line-height:1.15;letter-spacing:-.012em}
+.icard{grid-column:6/13;height:min(100%,780px);position:relative;background:rgba(251,247,243,0);border-radius:18px;display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(18px,2.2vw,34px);opacity:0}
+#iPh{opacity:0;will-change:transform,opacity}
+.icard .hd{opacity:0}
+.icard .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.icard .hd b{font-weight:500;font-size:13px;letter-spacing:.12em}
+.icard .hd span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.icard .floor{position:relative;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 24%;column-gap:clamp(12px,1.6vw,28px);border-bottom:1px solid rgba(17,17,17,.22)}
+.icard .ph{position:relative;min-height:0}
+.icard .ph img{position:absolute;inset:clamp(12px,2vh,24px) 0 0;width:100%;height:calc(100% - clamp(12px,2vh,24px));object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .8s var(--ease),transform 1s var(--ease);transform:translateY(10px)}
+.icard .ph img.on{opacity:1;transform:none}
+.icard .mv{position:relative;min-height:0;border-left:1px solid var(--rule);opacity:0}
+.icard .mv .cap{position:absolute;left:12px;top:clamp(12px,2vh,24px);font-size:12px;color:var(--mute);margin:0}
+.icard .mv svg{position:absolute;left:4%;right:4%;bottom:0;width:92%;height:72%;overflow:visible}
+#mvSurf path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+/* the card opens into the dancer; the K is drawn on her */
+.hclip{position:absolute;inset:0;z-index:3;background:#1b1a19;opacity:0;will-change:clip-path}
+.hplate{position:absolute;left:0;top:0;width:1453px;height:851px;transform-origin:0 0;will-change:transform}
+.hplate img,.hplate svg{position:absolute;inset:0;width:100%;height:100%}
+.hplate mask path{stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden}
+#hLines{opacity:0}
+.hplate .ko{fill:none;stroke:#f9f3ee;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
+.hplate .kf{fill:var(--brown);fill-opacity:0}
+.hcap{position:absolute;z-index:5;right:var(--m);top:clamp(24px,5vh,56px);text-align:right;color:#f3ebe2;opacity:0;max-width:24em}
+.hcap p{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#b9aca3;margin-bottom:8px}
+.hcap h2{color:inherit}
+.hend{position:absolute;z-index:5;left:0;right:0;bottom:clamp(28px,8svh,90px);text-align:center;opacity:0;padding:0 var(--m)}
+.hend p.lab{margin-bottom:10px}
+.hend h2{font-size:clamp(22px,2.2vw,38px)}
+@media(max-width:820px){
+ .land .typed{left:var(--m);top:22svh}
+ .land .word{font-size:37vw;top:50%;padding-left:0}
+ .land .fig{left:50%;bottom:12svh;height:min(60svh,112vw)}
+ .land .kn{font-size:30px;bottom:calc(12svh - 44px)}
+ .land .hint{bottom:calc(12svh - 36px)}
+ .istage{grid-template-rows:auto minmax(0,1fr);row-gap:16px;align-items:stretch}
+ .istage .copy,.icard{grid-column:1/-1}
+ .istage .copy .b,.istage .copy hr,.istage .copy .q{display:none}
+ .icard{height:min(100%,122vw);align-self:center;padding:16px}
+ .icard .hd b,.icard .hd span{font-size:11px;letter-spacing:.1em}
+ .icard .floor{grid-template-columns:minmax(0,1fr) 38%;column-gap:10px}
+ .icard .mv svg{height:80%;left:0;width:100%}
+ .hcap{left:var(--m);right:var(--m);text-align:left;top:auto;bottom:16svh}
+}
+.rm .hero{height:auto}.rm .hero .stage{position:relative}.rm .hclip,.rm .hcap,.rm .hend,.rm .istage{display:none}
+</style>
+<section class="hero" id="open" aria-label="KIRO — Return back to your body">
+  <div class="stage" id="hStage">
+    <div class="istage">
+      <div class="copy" id="iCopy">
+        <p class="lab">The identity</p>
+        <h2>The idea behind the identity</h2>
+        <p class="b">The body is at the centre of everything KIRO offers. The identity brings that idea into the letter K, drawing from the way a body stretches, bends and balances.</p>
+        <p class="b">A recognisable letter with a sense of human movement, connecting the name to the experience inside the studio.</p>
+        <hr>
+        <p class="q">One recognisable form, with room for the <em>many shapes</em> a body can take.</p>
+      </div>
+      <div class="icard" id="iCard">
+        <div class="hd"><b id="iName">01 / FORWARD FOLD</b><span>Posture study</span></div>
+        <div class="floor">
+          <div class="ph" id="iPh">
+            <img class="on" src="img/pose1.webp" width="599" height="803" alt="Forward fold, the body traced in orange">
+            <img src="img/pose2.webp" width="433" height="906" alt="Standing split with one hand on a block, the body traced in orange">
+            <img src="img/pose3.webp" width="502" height="953" alt="Split handstand, the body traced in orange">
+            <img src="img/pose4.webp" width="670" height="885" alt="Cartwheel, the body traced in orange">
+          </div>
+          <div class="mv" id="iMv"><p class="cap">In motion</p>
+            <svg viewBox="150 60 580 668" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A small figure moves through the same postures as you scroll">
+              <defs>
+                <filter id="flat" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="18" intercept="-7"/></feComponentTransfer></filter>
+                <filter id="ghost" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 .44  0 0 0 0 .3  0 0 0 0 .24  0 0 0 24 -10"/></filter>
+                <radialGradient id="shade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2b1d15" stop-opacity=".22"/><stop offset="1" stop-color="#2b1d15" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g id="mvGhosts"></g>
+              <ellipse id="mvShadow" cx="430" cy="718" rx="140" ry="12" fill="url(#shade)"/>
+              <g id="farM" filter="url(#flat)" fill="#b7a79c"></g><g id="nearM" filter="url(#flat)" fill="#7d6a5f"></g><g id="kitM" filter="url(#flat)" fill="#3d3430"></g>
+              <g id="mvSurf"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hclip" id="hClip">
+      <div class="hplate" id="hPlate">
+        <img id="hBase" src="img/gesture_base.webp" width="1453" height="851" alt="">
+        <svg viewBox="0 0 1453 851" aria-hidden="true">
+          <defs><mask id="hReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1453" height="851"><g fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" d="M362 706C400 660 455 590 478 520C500 450 505 400 525 340C548 270 590 195 640 130C665 98 690 66 712 44"/>
+            <path pathLength="1" d="M398 236C450 236 452 332 398 332C344 332 346 236 398 236Z"/>
+            <path pathLength="1" d="M440 330C455 345 470 360 482 382"/>
+            <path pathLength="1" d="M490 412C560 414 640 420 710 438C790 462 860 515 920 575C955 610 985 640 1012 668"/>
+            <path pathLength="1" d="M612 424C650 400 690 360 728 318C760 290 795 276 834 276"/>
+          </g></mask></defs>
+          <image id="hLines" href="img/gesture_lines.webp" width="1453" height="851" mask="url(#hReveal)"/>
+          <path class="kf" id="hKf" d="M901.5 698.3C877.7 696.1 855.9 686.8 842.8 673.3C835.8 665.9 829.4 655.9 818.7 635.0C772.8 545.6 736.8 500.1 694.3 477.8C663.3 461.6 622.4 466.3 598.8 488.8C578.7 508.0 573.9 534.9 577.0 611.2C578.5 651.3 578.6 651.0 565.4 654.4C555.7 656.9 527.8 660.2 517.5 660.1C510.0 660.0 483.6 657.7 477.4 656.5C453.7 652.1 451.0 648.5 456.8 628.9C470.0 584.2 478.4 531.1 483.0 463.5C486.4 414.0 486.0 418.0 490.6 379.0C492.9 358.9 496.7 334.0 499.1 322.5C517.3 236.6 543.0 180.6 591.9 120.5C608.9 99.6 644.6 65.0 649.2 65.0C649.9 65.0 653.1 63.3 656.4 61.1C671.4 51.6 693.3 52.5 700.2 63.0C701.8 65.3 704.0 67.0 706.5 67.8C715.4 70.7 727.1 82.7 732.5 94.2C738.2 106.4 736.7 109.0 693.5 161.5C639.4 227.2 608.5 288.2 594.0 357.5C584.9 401.2 585.9 416.0 598.0 416.0C604.4 416.0 621.9 401.3 626.5 392.0C627.5 390.1 629.8 386.8 631.6 384.7C633.5 382.7 635.0 380.1 635.0 379.0C635.0 372.8 651.6 347.4 664.2 334.4C700.3 297.0 753.2 284.8 805.6 301.6C839.9 312.6 843.2 328.1 815.5 348.5C811.6 351.3 806.5 354.8 804.0 356.2C788.7 364.8 781.4 368.8 764.0 378.0C727.8 397.1 718.6 403.5 718.6 409.4C718.6 414.7 720.0 415.5 737.6 421.5C819.6 449.4 921.8 545.9 957.4 629.0C973.6 666.8 969.2 688.1 943.9 695.0C930.0 698.7 917.2 699.7 901.5 698.3Z"/><circle class="kf" id="hDf" cx="361" cy="388" r="51"/>
+          <path class="ko" id="hKo" pathLength="1" d="M901.5 698.3C877.7 696.1 855.9 686.8 842.8 673.3C835.8 665.9 829.4 655.9 818.7 635.0C772.8 545.6 736.8 500.1 694.3 477.8C663.3 461.6 622.4 466.3 598.8 488.8C578.7 508.0 573.9 534.9 577.0 611.2C578.5 651.3 578.6 651.0 565.4 654.4C555.7 656.9 527.8 660.2 517.5 660.1C510.0 660.0 483.6 657.7 477.4 656.5C453.7 652.1 451.0 648.5 456.8 628.9C470.0 584.2 478.4 531.1 483.0 463.5C486.4 414.0 486.0 418.0 490.6 379.0C492.9 358.9 496.7 334.0 499.1 322.5C517.3 236.6 543.0 180.6 591.9 120.5C608.9 99.6 644.6 65.0 649.2 65.0C649.9 65.0 653.1 63.3 656.4 61.1C671.4 51.6 693.3 52.5 700.2 63.0C701.8 65.3 704.0 67.0 706.5 67.8C715.4 70.7 727.1 82.7 732.5 94.2C738.2 106.4 736.7 109.0 693.5 161.5C639.4 227.2 608.5 288.2 594.0 357.5C584.9 401.2 585.9 416.0 598.0 416.0C604.4 416.0 621.9 401.3 626.5 392.0C627.5 390.1 629.8 386.8 631.6 384.7C633.5 382.7 635.0 380.1 635.0 379.0C635.0 372.8 651.6 347.4 664.2 334.4C700.3 297.0 753.2 284.8 805.6 301.6C839.9 312.6 843.2 328.1 815.5 348.5C811.6 351.3 806.5 354.8 804.0 356.2C788.7 364.8 781.4 368.8 764.0 378.0C727.8 397.1 718.6 403.5 718.6 409.4C718.6 414.7 720.0 415.5 737.6 421.5C819.6 449.4 921.8 545.9 957.4 629.0C973.6 666.8 969.2 688.1 943.9 695.0C930.0 698.7 917.2 699.7 901.5 698.3Z"/><circle class="ko" id="hDo" pathLength="1" cx="361" cy="388" r="51" transform="rotate(-90 361 388)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="land" id="hLand">
+      <svg class="gk" viewBox="0 0 191 70" role="img" aria-label="KIRO"><path d="M160.56 69.69C153.16 68.63 148.08 65.09 143.83 58.03C142.87 56.44 141.55 53.01 140.74 50.00C138.78 42.72 138.29 31.70 139.62 25.00C139.82 24.00 140.02 22.93 140.07 22.62C140.33 20.98 142.16 15.87 143.18 13.94C147.88 5.03 155.97 0.00 165.56 0.00C172.51 0.00 178.76 2.76 182.81 7.63C186.22 11.70 189.11 18.62 189.93 24.62C190.04 25.42 190.21 26.65 190.31 27.38C190.75 30.62 190.81 31.63 190.80 35.88C190.77 43.85 189.51 49.76 186.62 55.50C182.44 63.79 176.28 68.37 167.52 69.69C166.03 69.92 162.14 69.91 160.56 69.69ZM126.75 69.32C124.25 68.81 122.92 68.14 121.38 66.62C119.88 65.15 119.56 64.58 113.85 53.19C110.82 47.14 108.19 41.96 108.00 41.69C107.09 40.37 106.32 39.96 104.29 39.74C101.66 39.46 100.24 39.67 99.74 40.42C99.52 40.75 99.40 61.17 99.61 62.75C100.00 65.67 100.98 66.55 104.37 66.99C106.55 67.28 107.03 67.55 106.74 68.34C106.51 68.95 106.79 68.94 94.99 68.94C82.99 68.94 83.40 68.96 83.22 68.28C83.02 67.53 83.60 67.21 85.59 67.01C88.75 66.69 89.95 65.71 90.40 63.12C90.64 61.74 90.64 8.41 90.40 6.90C89.96 4.11 89.00 3.33 85.50 2.93C83.70 2.73 83.31 2.54 83.31 1.88C83.31 1.57 83.40 1.40 83.67 1.20C84.02 0.94 84.02 0.94 97.29 0.96C111.75 0.98 111.31 0.96 114.88 1.74C118.47 2.53 120.03 3.22 122.57 5.13C126.76 8.28 128.92 13.25 128.72 19.30C128.45 27.35 124.76 33.27 117.77 36.86C115.32 38.11 115.32 38.13 117.10 41.68C117.86 43.20 118.94 45.25 119.50 46.25C120.06 47.25 120.91 48.84 121.39 49.78C121.86 50.73 122.78 52.46 123.43 53.61C124.08 54.77 124.84 56.18 125.12 56.74C128.14 62.75 130.80 65.56 134.74 66.89C136.22 67.39 136.65 67.97 136.04 68.65C135.26 69.51 129.70 69.91 126.75 69.32ZM1.30 68.87C-0.19 68.43 0.42 67.32 2.26 67.11C6.40 66.65 7.48 65.74 7.76 62.44C7.90 60.75 7.90 9.15 7.75 7.56C7.48 4.48 6.34 3.30 3.33 2.98C0.82 2.72 0.38 2.54 0.38 1.80C0.37 0.94 2.10 0.83 13.94 0.91C21.80 0.96 21.83 0.97 22.11 1.58C22.41 2.25 21.87 2.66 20.35 2.92C17.89 3.35 17.13 4.25 16.87 7.06C16.66 9.30 16.77 33.22 16.99 33.65C17.50 34.64 18.28 33.90 21.72 29.12C22.05 28.68 24.37 25.56 26.88 22.19C36.31 9.55 36.72 8.98 37.54 7.27C38.32 5.64 38.33 4.74 37.55 3.87C37.12 3.41 35.92 2.88 35.29 2.88C34.61 2.87 33.92 2.21 34.05 1.68C34.24 0.94 34.22 0.94 42.44 0.94C50.49 0.94 50.57 0.94 50.86 1.57C51.19 2.30 50.77 2.64 49.03 3.07C45.21 4.02 41.32 7.17 37.66 12.28C37.21 12.92 36.21 14.28 35.44 15.31C31.84 20.14 28.28 25.00 27.90 25.62C27.24 26.71 27.33 27.00 29.50 30.75C30.34 32.21 38.58 46.66 41.72 52.19C42.30 53.22 43.19 54.77 43.69 55.62C44.18 56.48 45.14 58.14 45.81 59.31C49.72 66.10 51.05 67.07 56.44 67.06C61.06 67.05 62.57 66.26 63.03 63.62C63.26 62.28 63.26 7.92 63.03 6.47C62.65 4.05 61.49 3.22 58.05 2.88C56.25 2.70 55.59 2.34 55.81 1.63C56.04 0.92 55.69 0.94 67.69 0.94C79.60 0.94 79.21 0.92 79.46 1.57C79.74 2.31 79.08 2.71 77.28 2.88C74.35 3.15 73.13 3.91 72.47 5.87C72.19 6.69 72.19 6.69 72.15 33.81C72.13 51.13 72.16 61.44 72.24 62.32C72.55 65.78 73.55 66.62 77.98 67.11C79.55 67.28 80.11 68.00 79.21 68.68C78.69 69.06 35.42 69.09 34.83 68.71C33.81 68.05 34.41 67.25 36.06 67.07C37.36 66.92 38.06 66.67 38.48 66.20C39.51 65.01 39.43 64.81 33.75 55.25C32.85 53.73 32.21 52.63 29.52 48.04C28.61 46.47 27.18 44.03 26.35 42.62C25.53 41.22 24.29 39.09 23.60 37.91C21.52 34.32 21.43 34.31 19.00 37.56C16.57 40.81 16.82 39.28 16.77 50.94C16.73 62.13 16.80 63.90 17.32 64.96C17.86 66.08 18.88 66.72 20.61 67.05C22.20 67.34 22.71 68.03 21.83 68.68C21.48 68.94 21.42 68.94 11.58 68.96C5.94 68.97 1.52 68.93 1.30 68.87ZM167.69 66.63C177.08 65.53 182.10 55.47 181.39 39.20C181.14 33.46 180.79 29.48 180.36 27.53C180.30 27.24 180.16 26.39 180.06 25.66C179.77 23.58 178.28 18.19 177.38 15.94C174.14 7.86 169.35 3.52 163.42 3.28C156.59 3.01 152.03 7.09 149.83 15.44C149.11 18.16 149.07 18.50 148.69 23.31C148.16 29.99 149.12 42.78 150.51 47.56C150.65 48.04 150.84 48.83 150.94 49.31C151.57 52.31 153.95 57.92 155.62 60.36C158.74 64.91 163.08 67.17 167.69 66.63ZM107.47 36.87C113.09 35.95 116.72 32.97 118.26 28.05C119.80 23.10 119.32 15.35 117.18 10.90C114.53 5.38 110.66 3.00 104.33 3.00C100.74 3.00 100.00 3.51 99.63 6.17C99.41 7.80 99.45 35.64 99.68 36.18C99.86 36.62 100.17 36.85 100.81 37.02C101.31 37.15 106.47 37.04 107.47 36.87Z"/></svg>
+      <p class="typed" id="hTyped" aria-label="Return back to your"></p>
+      <div class="word" id="hWord" aria-hidden="true">bo<b>d</b>y</div>
+      <div class="fig" id="hFig"><img src="img/handstand_cut.webp" width="735" height="1003" alt="An athlete in a one-arm handstand, legs split wide, in front of the word body"></div>
+      <span class="kn" lang="kn">ಕಿರೋ</span>
+      <span class="hint" id="hHint">Scroll</span>
+    </div>
+    <div class="hcap" id="hCap"><p>From the body</p><h2>Drawn by hand, from the body</h2></div>
+    <div class="hend" id="hEnd"><p class="lab">The “K” that stands out for Kiro</p><h2>One recognisable form, with room for the <em>many shapes</em> a body can take.</h2></div>
+  </div>
+</section>
+
+<!-- ============ 01 WHAT IS KIRO ============ -->
+<style>
+.what2 .g{align-items:start;row-gap:24px}
+.what2 .lab{grid-column:1/-1;margin-bottom:clamp(14px,1.6vw,24px)}
+.what2 .t{grid-column:1/8;display:grid;gap:clamp(12px,1.2vw,18px)}
+.what2 .t .lead{max-width:38em}
+.what2 .facts{grid-column:10/13;display:grid}
+.what2 .facts div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:11px 0;font-size:15px}
+.what2 .facts dt{color:var(--mute)}
+.what2 .facts dd{text-align:right}
+.what2 .facts .kn{font-size:22px;line-height:1}
+.what2 .top{border-top:1px solid var(--ink);padding-top:16px}
+@media(max-width:820px){.what2 .lab,.what2 .t,.what2 .facts{grid-column:1/-1}}
+</style>
+<section class="what2" id="what"><div class="wrap">
+  <div class="g top">
+    <p class="lab">01 — The studio</p>
+    <div class="t rv"><h2>What is KIRO?</h2><p class="lead">KIRO is a movement studio built around personal attention. Small groups of five or six give everyone room to ask questions, learn and feel supported. Strength, calisthenics, mobility, yoga and nutrition come together to help people feel stronger and more connected to their bodies.</p></div>
+    <dl class="facts rv">
+      <div><dt>Group size</dt><dd>Five or six</dd></div>
+      <div><dt>Practice</dt><dd>Calisthenics, strength,<br>mobility, yoga, nutrition</dd></div>
+      <div><dt>Name</dt><dd><span class="kn" lang="kn">ಕಿರೋ</span></dd></div>
+      <div><dt>Kiro</dt><dd>“Returning home”</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<!-- ============ 02 HOW KIRO SHOULD FEEL — the room opens, then the lights go down ============ -->
+<style>
+.feel{height:340svh;position:relative;padding:0;margin-top:var(--sec)}
+.feel .stage{position:sticky;top:0;height:100svh;max-width:var(--max);margin:0 auto;padding:calc(56px + clamp(16px,3vh,36px)) var(--m) clamp(18px,3vh,36px);display:grid;grid-template-rows:auto minmax(0,1fr);row-gap:clamp(18px,3vh,36px)}
+.feel .top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;border-top:1px solid var(--ink);padding-top:16px}
+.feel .top .lab{grid-column:1/-1;margin-bottom:clamp(14px,1.6vw,24px)}
+.feel .top .h{grid-column:1/8}
+.feel .top .h .words{font-weight:500;font-size:var(--h2);line-height:1.06;letter-spacing:-.015em;color:var(--brown);margin-top:6px}
+.feel .top .lead{grid-column:8/13;max-width:30em;justify-self:end;font-size:var(--body);line-height:1.55;color:#2a2421}
+.feel .top>*{transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .feel:not(.in) .top>*{opacity:0;transform:translateY(18px)}
+.feel .top .h{transition-delay:.08s}.feel .top .lead{transition-delay:.16s}
+.feel .frame{position:relative;height:100%;width:100%;min-height:0;overflow:hidden;border-radius:3px;touch-action:pan-y}
+.feel .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feel #fA{object-position:50% 100%;will-change:clip-path,transform}
+.feel #fB,.feel #fL{opacity:0}
+.feel #fB{filter:brightness(.42) saturate(.7) contrast(1.05)}
+.feel #fL{filter:saturate(1.05) brightness(1.1);-webkit-mask-image:radial-gradient(circle at var(--lx,50%) var(--ly,45%),#000 0,rgba(0,0,0,.6) 14%,transparent 36%);mask-image:radial-gradient(circle at var(--lx,50%) var(--ly,45%),#000 0,rgba(0,0,0,.6) 14%,transparent 36%)}
+.feel .hint{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0}
+@media(max-width:820px){.feel .top .lab,.feel .top .h,.feel .top .lead{grid-column:1/-1}.feel .top .lead{display:none}.feel .frame{height:auto;width:100%;aspect-ratio:4/5;align-self:center}}
+.rm .feel{height:auto}.rm .feel .stage{position:relative;height:100svh}
+</style>
+<section class="feel" id="feel" aria-labelledby="feel-h">
+  <div class="stage">
+    <div class="top">
+      <p class="lab">02 — Atmosphere</p>
+      <div class="h"><h2 id="feel-h">How KIRO should feel</h2><p class="words">Warm, grounded and full of possibility.</p></div>
+      <p class="lead">A space where beginners feel comfortable starting, and experienced members feel encouraged to explore further. The premium feeling comes from thoughtful coaching, space to move and attention to each person.</p>
+    </div>
+    <div class="frame" id="fFrame">
+      <img id="fA" src="img/hero.webp" width="1920" height="1340" alt="Five people in a warm timber studio, seated, reaching overhead into a side stretch under a curved, softly lit ceiling">
+      <img id="fB" src="img/feel.webp" width="665" height="447" alt="A small group with arms outstretched in a dim studio lit by vertical light strips">
+      <img id="fL" src="img/feel.webp" width="665" height="447" alt="">
+      <span class="hint" id="fHint">Move or touch to bring light to the room</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 WHO KIRO IS FOR — moodboard ============ -->
+<style>
+.mood{row-gap:var(--gut);align-items:stretch}
+.mood figure img{width:100%;display:block}
+.mood .tag{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.mood .m1{grid-column:1/6}
+.mood .rt{grid-column:6/13;display:grid;grid-template-rows:auto 1fr auto;gap:var(--gut)}
+.mood .q p{font-weight:500;font-size:clamp(22px,2.1vw,36px);line-height:1.14;letter-spacing:-.012em;color:var(--brown)}
+.mood .q .note{font-size:15px;line-height:1.5;color:#2a2421;margin-top:14px;max-width:32em}
+.mood .rb{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);align-items:end}
+.mood .row2{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+@media(max-width:820px){.mood .m1,.mood .rt{grid-column:1/-1}.mood .row2{grid-template-columns:1fr 1fr}.mood .row2 figure:last-child{grid-column:1/-1}}
+</style>
+<section class="who" id="who"><div class="wrap">
+  <header class="g sh rv"><p class="lab">03 — People</p><h2>Who KIRO is for</h2><p class="lead">People who want more guidance and a sense of community in their training. Someone starting out, returning after a break, or ready to explore what their body can do next.</p></header>
+  <div class="g mood">
+    <figure class="m1"><img src="img/who4.webp" width="439" height="556" alt="A man lying on a mat, one hand over his face, catching his breath"><figcaption class="tag">Returning after a break</figcaption></figure>
+    <div class="rt">
+      <div class="q rv"><p>People who value being seen, supported and challenged at their own pace.</p><p class="note">Small groups of five or six. Someone taking a first class is in the same room as someone training for a handstand.</p></div>
+      <span></span>
+      <div class="rb">
+        <figure><img src="img/who1.webp" width="439" height="556" alt="A coach supporting a woman into a headstand while others watch"><figcaption class="tag">Personal attention</figcaption></figure>
+        <figure><img src="img/who5.webp" width="440" height="557" alt="A woman pulling a red resistance band across her body"><figcaption class="tag">Strength</figcaption></figure>
+      </div>
+    </div>
+    <div class="row2">
+      <figure><img src="img/who6.webp" width="439" height="556" alt="A woman in a deep, twisting lunge on a mat in a garden studio"><figcaption class="tag">Mobility</figcaption></figure>
+      <figure><img src="img/who2.webp" width="440" height="557" alt="Hands holding a bowl of vegetables, with the words Food is medicine"><figcaption class="tag">Nutrition</figcaption></figure>
+      <figure><img src="img/who3.webp" width="439" height="556" alt="A runner drinking water on an open road under a blue sky"><figcaption class="tag">Ready to explore what's next</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 04 THE K + 05 REFINING ============ -->
+<style>
+.kk .main{align-items:center}
+.kk .draw{grid-column:1/6;position:relative;max-height:74svh;display:flex;flex-direction:column}
+.kk .draw svg{width:100%;height:auto;max-height:68svh}
+.kk .read{grid-column:7/13;max-width:34em;display:grid;gap:1em;font-size:var(--body);line-height:1.6;color:#2a2421}
+.kk .read p:first-child{font-size:var(--lead);line-height:1.38;color:var(--ink)}
+.kk .read p:last-child{font-weight:500;color:var(--brown);border-top:1px solid var(--rule);padding-top:1em}
+.refine{margin-top:var(--sec);border-top:1px solid var(--ink);padding-top:16px;row-gap:16px;align-items:center}
+.refine>.lab{grid-column:1/-1;margin-bottom:0}
+.refine>h2{grid-column:1/-1;margin-bottom:clamp(20px,2.4vw,40px)}
+.refine .ph{grid-column:1/6}
+.refine .ph img{width:100%}
+.refine .mo{grid-column:7/13;display:grid;grid-template-rows:auto auto auto;gap:20px}
+.refine .mo .st{height:clamp(180px,22vw,330px);display:grid;place-items:center}
+.refine .mo .st svg{height:clamp(180px,22vw,330px);width:auto;aspect-ratio:240/250;fill:var(--brown);overflow:visible}
+.refine .mo input{width:100%;accent-color:var(--brown);height:28px;margin:0;cursor:pointer}
+.refine .mo .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.refine .mo .steps button{all:unset;cursor:pointer;font-size:13px;line-height:1.45;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px;transition:color .4s,border-color .4s}
+.refine .mo .steps button b{display:block;font-weight:500;color:inherit}
+.refine .mo .steps button.on{color:var(--ink);border-color:var(--brown)}
+.refine .mo .steps button:focus-visible{outline:2px solid var(--brown);outline-offset:4px}
+@media(max-width:820px){.kk .draw{grid-column:1/-1;max-width:420px}.kk .read{grid-column:1/-1;margin-top:28px}.refine>.lab,.refine>h2,.refine .ph,.refine .mo{grid-column:1/-1}.refine .mo{margin-top:24px}}
+</style>
+<section class="kk" id="k"><div class="wrap">
+  <header class="g sh rv"><p class="lab">04 — The symbol</p><h2>The “K” that stands out for Kiro</h2></header>
+  <div class="g main">
+    <figure class="draw"><svg viewBox="1070 139 666 773" role="img" aria-label="The K on its construction grid"><g stroke="#111" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"><line x1="1128" y1="139" x2="1128" y2="912"/><line x1="1202" y1="139" x2="1202" y2="912"/><line x1="1592" y1="139" x2="1592" y2="912"/><line x1="1674" y1="139" x2="1674" y2="912"/><line x1="1070" y1="201" x2="1736" y2="201"/><line x1="1070" y1="265" x2="1736" y2="265"/><line x1="1070" y1="745" x2="1736" y2="745"/><line x1="1070" y1="809" x2="1736" y2="809"/></g><g class="cm" stroke="#111" stroke-width="1.6" fill="none"><path pathLength="100" d="M1251.5 265H1202V313"/><path pathLength="100" d="M1542.5 265H1592V313"/><path pathLength="100" d="M1251.5 745H1202V697"/><path pathLength="100" d="M1542.5 745H1592V697"/></g><g class="kg"><g transform="translate(1285.1 384.4) scale(1.0218)" fill="#713724"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/><circle cx="23" cy="139" r="23"/></g></g></svg><figcaption class="cap">The final K on its construction grid, inside the corner marks that set its clear space.</figcaption></figure>
+    <div class="read rv">
+      <p>This K brings strength and freedom into the same form. Its broad shapes give it weight, while the open curves suggest a body reaching, bending and shifting its balance.</p>
+      <p>The curves flow into one another, echoing how the body moves as a whole. That makes the form relevant across KIRO’s offering, from the control of calisthenics to the openness of mobility and yoga.</p>
+      <p>Compared with the more literal poses explored earlier, this direction leaves more room for interpretation. It can suggest a person balancing, a body stretching, or the arch and reach of an animal in motion.</p>
+      <p>One recognisable form, with room for the many shapes a body can take.</p>
+    </div>
+  </div>
+  <div class="g refine" id="refine">
+    <p class="lab">05 — Refinement</p>
+    <h2>Refining more to give human form →</h2>
+    <figure class="ph"><img src="img/refine_photo.webp" width="589" height="390" alt="The form study photograph with the gesture lines over a woman in a side plank"><figcaption class="cap">The study the K is refined against.</figcaption></figure>
+    <div class="mo">
+      <div class="st"><svg viewBox="0 0 240 250" role="img" aria-label="The K changing from the first study to the final form"><path id="kMorph" d=""/><circle id="kDot" cx="0" cy="0" r="0"/></svg></div>
+      <input type="range" id="kSlide" min="0" max="2" step="0.001" value="0" aria-label="Refinement: from the first study to the final K">
+      <div class="steps" id="kSteps">
+        <button type="button" data-v="0" class="on"><b>Step 1</b>Head moved up, hand movement retained</button>
+        <button type="button" data-v="1"><b>Step 2</b>More balance towards legs &amp; right hand on floor</button>
+        <button type="button" data-v="2"><b>Final K</b>Weight settled; one clear shape</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 06 TAGLINE ============ -->
+<style>
+.tag .main{align-items:start;row-gap:28px}
+.tag .why{grid-column:1/6;display:grid;gap:1em;color:#2a2421}
+.tag .why p:first-child{font-size:var(--lead);line-height:1.38;color:var(--ink)}
+.tag .ev{grid-column:7/13;display:grid;gap:12px;justify-items:start}
+.tag .ev img{box-shadow:0 10px 30px -16px rgba(60,30,10,.35);border-radius:4px}
+.tag .ev .s{width:56%}
+.tag .ev .m{width:100%}
+.tag .band{margin:clamp(40px,4.4vw,80px) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:clamp(20px,2.4vw,40px) 0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,56px);flex-wrap:wrap}
+.tag .band .lock{font-size:clamp(40px,4vw,72px)}
+.tag .band p{font-size:clamp(24px,2.4vw,44px);line-height:1.1;color:var(--brown);letter-spacing:-.015em}
+.tag .posters{align-items:end;row-gap:var(--gut)}
+.tag .posters figure{grid-column:span 4}
+.tag .posters img{width:100%;aspect-ratio:643/690;object-fit:cover;object-position:50% 0%}
+@media(max-width:820px){.tag .why,.tag .ev{grid-column:1/-1}.tag .posters figure{grid-column:span 2}.tag .posters figure:last-child{grid-column:1/-1}}
+</style>
+<section class="tag" id="tagline"><div class="wrap">
+  <header class="g sh rv"><p class="lab">06 — The brand</p><h2>Thoughts on brand tagline;</h2><p class="lead">This is the thought I’m proposing to hold the brand together.</p></header>
+  <div class="g main">
+    <div class="why rv">
+      <p>Kiro has several meanings, and one of them literally says “returning home”.</p>
+      <p>Your sessions help people pay attention to their bodies, through strength, balance, mobility and movement. ‘Return fully to your body’ puts that feeling into words.</p>
+    </div>
+    <figure class="ev"><img class="s" src="img/tag_search.webp" width="359" height="106" alt="A search for “kiro meaning”"><img class="m" src="img/tag_meaning.webp" width="688" height="316" alt="Dictionary notes on Kiro, including the meaning returning home"></figure>
+  </div>
+  <div class="band rv"><span class="lock"><svg viewBox="-4 6.6 473.0 226" role="img" aria-label="KIRO"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/><circle cx="23" cy="139" r="23"/><path d="M210.46587030716722 229.5H246.83532423208192V104.5H210.46587030716722ZM296.43003412969284 187.90443686006824Q297.28327645051195 187.90443686006824 299.14974402730377 188.01109215017064Q301.0162116040956 188.11774744027304 302.7226962457338 188.22440273037543Q304.429180887372 188.33105802047783 306.7222696245734 188.384385665529Q309.01535836177476 188.4377133105802 311.04180887372013 188.4377133105802Q311.36177474402734 188.4377133105802 311.5750853242321 188.4377133105802Q313.6015358361775 194.94368600682594 314.7214163822526 204.59598976109214Q315.84129692832767 214.24829351535837 316.481228668942 221.12755972696246Q317.12116040955635 228.00682593856655 318.2943686006826 229.5H357.65017064846415Q355.410409556314 226.6203071672355 353.5439419795222 220.86092150170649Q351.6774744027304 215.10153583617748 350.2376279863481 209.1821672354949Q348.7977815699659 203.26279863481227 346.8779863481229 197.45008532423208Q344.95819112627987 191.63737201365188 341.4918941979522 187.37116040955632Q338.0255972696246 183.10494880546077 333.22610921501706 181.93174061433447Q342.0784982935154 176.27901023890786 347.464590443686 166.68003412969284Q352.8506825938567 157.08105802047783 352.8506825938567 144.70904436860067Q352.8506825938567 123.80460750853241 341.4918941979522 113.67235494880546Q330.1331058020478 103.5401023890785 307.09556313993176 103.5401023890785Q300.48293515358364 103.5401023890785 290.3506825938567 104.02005119453925Q280.2184300341297 104.5 275.098976109215 104.5H261.0204778156997V229.5H296.43003412969284ZM296.43003412969284 168.0665529010239V124.12457337883959H298.4564846416382Q307.52218430034134 124.12457337883959 312.375 127.804180887372Q317.2278156996587 131.4837883959044 317.2278156996587 140.76279863481227V149.18856655290102Q317.2278156996587 153.45477815699658 316.58788395904435 156.65443686006824Q315.94795221843003 159.85409556313994 314.6680887372014 161.88054607508533Q313.3882252559727 163.90699658703073 311.9483788395904 165.1868600682594Q310.5085324232082 166.46672354948805 308.3220989761092 167.05332764505118Q306.1356655290102 167.63993174061432 304.32252559726965 167.8532423208191Q302.509385665529 168.0665529010239 299.8430034129693 168.0665529010239ZM400.63225255972696 181.18515358361776V154.41467576791808Q400.63225255972696 135.11006825938566 403.3519624573379 127.80418088737201Q406.0716723549488 120.49829351535836 412.8976109215017 120.49829351535836Q419.72354948805463 120.49829351535836 422.70989761092153 127.96416382252559Q425.6962457337884 135.43003412969284 425.6962457337884 150.68174061433447V176.38566552901023Q425.6962457337884 192.06399317406144 424.3630546075085 199.90315699658703Q423.0298634812287 207.74232081911262 420.47013651877137 210.24872013651878Q417.910409556314 212.75511945392492 412.8976109215017 212.75511945392492Q406.0716723549488 212.75511945392492 403.3519624573379 205.82252559726965Q400.63225255972696 198.88993174061434 400.63225255972696 181.18515358361776ZM410.65784982935156 231.73976109215016Q423.669795221843 231.73976109215016 433.21544368600684 228.80674061433447Q442.76109215017067 225.87372013651878 448.84044368600684 220.7009385665529Q454.919795221843 215.52815699658703 458.5460750853242 207.26237201365188Q462.1723549488055 198.9965870307167 463.55887372013655 189.5042662116041Q464.9453924914676 180.01194539249147 464.9453924914676 167.2133105802048Q464.9453924914676 158.57423208191125 464.41211604095565 151.74829351535834Q463.8788395904437 144.92235494880546 462.49232081911265 137.98976109215016Q461.1058020477816 131.0571672354949 458.8127133105802 125.88438566552901Q456.51962457337885 120.71160409556313 452.733361774744 116.1254266211604Q448.9470989761092 111.53924914675767 443.8276450511945 108.65955631399316Q438.70819112627987 105.77986348122866 431.5622866894198 104.12670648464163Q424.41638225255974 102.4735494880546 415.45733788395904 102.4735494880546Q402.4453924914676 102.4735494880546 392.89974402730377 105.4598976109215Q383.35409556313994 108.44624573378839 377.32807167235495 113.67235494880546Q371.30204778156997 118.89846416382252 367.67576791808875 127.27090443686006Q364.04948805460754 135.6433447098976 362.71629692832767 145.13566552901023Q361.3831058020478 154.62798634812287 361.3831058020478 167.42662116040955Q361.3831058020478 176.06569965870307 361.91638225255974 182.94496587030716Q362.4496587030717 189.82423208191125 363.83617747440275 196.70349829351534Q365.2226962457338 203.58276450511946 367.5157849829352 208.70221843003412Q369.80887372013655 213.82167235494882 373.59513651877137 218.30119453924914Q377.38139931740614 222.7807167235495 382.50085324232083 225.660409556314Q387.6203071672355 228.5401023890785 394.71288395904435 230.13993174061432Q401.80546075085323 231.73976109215016 410.65784982935156 231.73976109215016Z"/></svg></span><p>Return back to your body.</p></div>
+  <div class="g posters">
+    <figure><img src="img/post_reach.webp" width="643" height="725" alt="Poster: a man reaching up among palm leaves, the K in a circle"><figcaption class="cap"><b>Reach.</b> The line on a poster.</figcaption></figure>
+    <figure><img src="img/post_bar.webp" width="643" height="670" alt="Poster: black and white photograph of a man on outdoor bars"><figcaption class="cap"><b>Strength.</b> Black and white, the K in a ring.</figcaption></figure>
+    <figure><img src="img/post_bridge.webp" width="644" height="670" alt="Poster: a woman in a backbend against an orange sunset"><figcaption class="cap"><b>Mobility.</b> The tagline set around the mark.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ============ 09 SYSTEM — the ruled sheet ============ -->
+<style>
+.sys .sheet{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1.05fr 1.5fr 1fr}
+.sys .sheet>div{padding:clamp(28px,4vw,72px) clamp(16px,2vw,36px);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--ink)}
+.sys .sheet>div:first-child{border-left:0}
+.sys .l1{flex-direction:column;align-items:flex-start!important;gap:14px}
+.sys .l1 .lock{font-size:clamp(70px,8vw,150px)}
+.sys .l1 p{font-size:clamp(17px,1.6vw,28px);color:var(--brown);padding-left:.6em}
+.sys .l2{gap:clamp(16px,2.4vw,44px)}
+.sys .ring{width:clamp(110px,11vw,200px);aspect-ratio:1;border-radius:50%;border:1px solid var(--brown);display:grid;place-items:center;flex:none}
+.sys .ring svg{width:52%;height:auto;fill:var(--brown);transform:translateX(-4%)}
+.sys .names{display:grid;color:var(--brown)}
+.sys .names .en{font-size:clamp(44px,4.6vw,86px);line-height:1;padding-bottom:.12em;border-bottom:1px solid var(--brown)}
+.sys .names .en i{font-style:italic}
+.sys .names .kn{font-size:clamp(36px,3.8vw,70px);line-height:1.2;padding-top:.1em}
+.sys .l3 ul{font-size:clamp(14px,1.3vw,22px);letter-spacing:.04em;line-height:1.5;text-transform:uppercase;color:var(--brown)}
+.sys .labs{display:grid;grid-template-columns:1.05fr 1.5fr 1fr;padding-top:12px}
+@media(max-width:820px){.sys .sheet,.sys .labs{grid-template-columns:1fr}.sys .sheet>div{border-left:0;border-top:1px solid var(--rule)}.sys .sheet>div:first-child{border-top:0}.sys .labs{display:none}}
+</style>
+<section class="sys" id="system"><div class="wrap">
+  <header class="g sh rv"><p class="lab">07 — The system</p><h2>How this can turn into the brand →</h2></header>
+  <div class="sheet">
+    <div class="l1"><span class="lock"><svg viewBox="-4 6.6 473.0 226" role="img" aria-label="KIRO"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/><circle cx="23" cy="139" r="23"/><path d="M210.46587030716722 229.5H246.83532423208192V104.5H210.46587030716722ZM296.43003412969284 187.90443686006824Q297.28327645051195 187.90443686006824 299.14974402730377 188.01109215017064Q301.0162116040956 188.11774744027304 302.7226962457338 188.22440273037543Q304.429180887372 188.33105802047783 306.7222696245734 188.384385665529Q309.01535836177476 188.4377133105802 311.04180887372013 188.4377133105802Q311.36177474402734 188.4377133105802 311.5750853242321 188.4377133105802Q313.6015358361775 194.94368600682594 314.7214163822526 204.59598976109214Q315.84129692832767 214.24829351535837 316.481228668942 221.12755972696246Q317.12116040955635 228.00682593856655 318.2943686006826 229.5H357.65017064846415Q355.410409556314 226.6203071672355 353.5439419795222 220.86092150170649Q351.6774744027304 215.10153583617748 350.2376279863481 209.1821672354949Q348.7977815699659 203.26279863481227 346.8779863481229 197.45008532423208Q344.95819112627987 191.63737201365188 341.4918941979522 187.37116040955632Q338.0255972696246 183.10494880546077 333.22610921501706 181.93174061433447Q342.0784982935154 176.27901023890786 347.464590443686 166.68003412969284Q352.8506825938567 157.08105802047783 352.8506825938567 144.70904436860067Q352.8506825938567 123.80460750853241 341.4918941979522 113.67235494880546Q330.1331058020478 103.5401023890785 307.09556313993176 103.5401023890785Q300.48293515358364 103.5401023890785 290.3506825938567 104.02005119453925Q280.2184300341297 104.5 275.098976109215 104.5H261.0204778156997V229.5H296.43003412969284ZM296.43003412969284 168.0665529010239V124.12457337883959H298.4564846416382Q307.52218430034134 124.12457337883959 312.375 127.804180887372Q317.2278156996587 131.4837883959044 317.2278156996587 140.76279863481227V149.18856655290102Q317.2278156996587 153.45477815699658 316.58788395904435 156.65443686006824Q315.94795221843003 159.85409556313994 314.6680887372014 161.88054607508533Q313.3882252559727 163.90699658703073 311.9483788395904 165.1868600682594Q310.5085324232082 166.46672354948805 308.3220989761092 167.05332764505118Q306.1356655290102 167.63993174061432 304.32252559726965 167.8532423208191Q302.509385665529 168.0665529010239 299.8430034129693 168.0665529010239ZM400.63225255972696 181.18515358361776V154.41467576791808Q400.63225255972696 135.11006825938566 403.3519624573379 127.80418088737201Q406.0716723549488 120.49829351535836 412.8976109215017 120.49829351535836Q419.72354948805463 120.49829351535836 422.70989761092153 127.96416382252559Q425.6962457337884 135.43003412969284 425.6962457337884 150.68174061433447V176.38566552901023Q425.6962457337884 192.06399317406144 424.3630546075085 199.90315699658703Q423.0298634812287 207.74232081911262 420.47013651877137 210.24872013651878Q417.910409556314 212.75511945392492 412.8976109215017 212.75511945392492Q406.0716723549488 212.75511945392492 403.3519624573379 205.82252559726965Q400.63225255972696 198.88993174061434 400.63225255972696 181.18515358361776ZM410.65784982935156 231.73976109215016Q423.669795221843 231.73976109215016 433.21544368600684 228.80674061433447Q442.76109215017067 225.87372013651878 448.84044368600684 220.7009385665529Q454.919795221843 215.52815699658703 458.5460750853242 207.26237201365188Q462.1723549488055 198.9965870307167 463.55887372013655 189.5042662116041Q464.9453924914676 180.01194539249147 464.9453924914676 167.2133105802048Q464.9453924914676 158.57423208191125 464.41211604095565 151.74829351535834Q463.8788395904437 144.92235494880546 462.49232081911265 137.98976109215016Q461.1058020477816 131.0571672354949 458.8127133105802 125.88438566552901Q456.51962457337885 120.71160409556313 452.733361774744 116.1254266211604Q448.9470989761092 111.53924914675767 443.8276450511945 108.65955631399316Q438.70819112627987 105.77986348122866 431.5622866894198 104.12670648464163Q424.41638225255974 102.4735494880546 415.45733788395904 102.4735494880546Q402.4453924914676 102.4735494880546 392.89974402730377 105.4598976109215Q383.35409556313994 108.44624573378839 377.32807167235495 113.67235494880546Q371.30204778156997 118.89846416382252 367.67576791808875 127.27090443686006Q364.04948805460754 135.6433447098976 362.71629692832767 145.13566552901023Q361.3831058020478 154.62798634812287 361.3831058020478 167.42662116040955Q361.3831058020478 176.06569965870307 361.91638225255974 182.94496587030716Q362.4496587030717 189.82423208191125 363.83617747440275 196.70349829351534Q365.2226962457338 203.58276450511946 367.5157849829352 208.70221843003412Q369.80887372013655 213.82167235494882 373.59513651877137 218.30119453924914Q377.38139931740614 222.7807167235495 382.50085324232083 225.660409556314Q387.6203071672355 228.5401023890785 394.71288395904435 230.13993174061432Q401.80546075085323 231.73976109215016 410.65784982935156 231.73976109215016Z"/></svg></span><p>Return back to your body.</p></div>
+    <div class="l2"><span class="ring"><svg class="mk" viewBox="-4.0 6.6 211.4 222.9" aria-hidden="true"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/><circle cx="23" cy="139" r="23"/></svg></span><span class="names"><span class="en">KI<i>R</i>O</span><span class="kn" lang="kn">ಕಿರೋ</span></span></div>
+    <div class="l3"><ul><li>Calisthenics</li><li>Strength</li><li>Mobility</li><li>Yoga</li><li>Nutrition</li></ul></div>
+  </div>
+  <div class="labs lab"><span>K with the name</span><span>K stand-alone, with the Latin and Kannada names</span><span>Programmes</span></div>
+</div></section>
+
+<!-- ============ 10 IN THE WORLD ============ -->
+<style>
+.world .grid{row-gap:clamp(20px,2.4vw,44px);align-items:start}
+.world figure img{width:100%}
+.world .w-ext{grid-column:1/-1}
+.world .w-rec{grid-column:1/9}
+.world .w-side{grid-column:9/13;display:grid;gap:var(--gut)}
+.world .w-wel{grid-column:1/7}
+.world .w-stu{grid-column:7/13}
+.world .w-signs{grid-column:1/-1;display:flex;flex-direction:column;justify-content:space-between;gap:var(--gut);align-self:stretch}
+.world .w-signs .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.world .w-signs .txt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);border-top:1px solid var(--ink);padding-top:16px}
+.world .w-signs .txt .lab{grid-column:1/4}
+.world .w-signs .txt p:not(.lab){grid-column:4/10;font-size:var(--lead);line-height:1.38}
+.world .w-bb{grid-column:10/13}
+.world .cap:empty{display:none}
+@media(max-width:820px){.world .w-rec,.world .w-side,.world .w-wel,.world .w-stu,.world .w-signs,.world .w-bb{grid-column:1/-1}.world .w-signs .txt .lab,.world .w-signs .txt p{grid-column:1/-1}.world .w-signs .txt p:not(.lab){margin-top:8px}.world .w-bb{max-width:70%}}
+</style>
+<section class="world" id="world"><div class="wrap">
+  <header class="g sh rv"><p class="lab">08 — In the world</p><h2>From the street to the welcome kit</h2><p class="lead">The K at every scale: a lit sign above the door, a reception wall, programme pictograms, a bottle in your bag.</p></header>
+  <div class="g grid">
+    <figure class="w-ext"><img src="img/app_exterior.webp" width="1374" height="607" alt="Studio exterior: a pale facade with the KIRO lockup in brown above glass doors"></figure>
+    <figure class="w-rec"><img src="img/app_reception.webp" width="1357" height="591" alt="Reception: the K and ಕಿರೋ on a plaster wall behind a timber desk"></figure>
+    <div class="w-side">
+      <figure><img src="img/app_programmes.webp" width="648" height="271" alt="Programme wayfinding: five pictograms on a wall panel"></figure>
+      <figure><img src="img/app_essentials.webp" width="661" height="266" alt="Essentials: towel, block, bottle and t-shirt carrying the K"></figure>
+    </div>
+    <figure class="w-wel"><img src="img/app_welcome.webp" width="1350" height="546" alt="Welcome kit: a tote, cards and a booklet titled Return fully to your body"><figcaption class="cap">The tagline is the first thing a new member reads.</figcaption></figure>
+    <figure class="w-stu"><img src="img/app_studio.webp" width="1352" height="568" alt="Studio interior: mats and blocks laid out, the tagline on the wall"></figure>
+    <div class="w-signs">
+      <div class="two">
+        <figure><img src="img/sign_box.webp" width="637" height="357" alt="Illuminated box sign with the lockup and programme list"><figcaption class="cap"><b>Light box</b></figcaption></figure>
+        <figure><img src="img/sign_round.webp" width="637" height="348" alt="Round projecting sign with the K, on a building corner"><figcaption class="cap"><b>Blade sign</b></figcaption></figure>
+      </div>
+      
+    </div>
+    
+  </div>
+</div></section>
+
+<!-- ============ AFTER DARK — the billboard, with the street's own colour ============ -->
+<style>
+.night{height:340svh;position:relative;padding:0;margin-top:var(--sec)}
+.night .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.night .bg{position:absolute;inset:0;background:var(--cream)}
+.night .dusk{position:absolute;inset:0;background:linear-gradient(180deg,#1e2d4e 0%,#1d2438 38%,#231d1b 72%,#3a2617 100%);opacity:0}
+.night .glow{position:absolute;left:50%;top:52%;width:120vmin;height:120vmin;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,160,70,.32),rgba(255,160,70,0));opacity:0;pointer-events:none}
+.night .bb{position:relative;height:min(86svh,1997px);aspect-ratio:1331/1997;max-width:86vw;will-change:transform,filter;transform-origin:50% 40%}
+.night .bb img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.night .fade{position:absolute;inset:0;background:var(--cream);opacity:0;z-index:2}
+.night .nc{z-index:3;position:absolute;left:var(--m);bottom:clamp(24px,6svh,64px);color:#f3ebe2;max-width:20em;opacity:0}
+.night .nc .lab{color:#c9b8a8;margin-bottom:8px}
+.night .nc p:last-child{font-size:var(--lead);line-height:1.35}
+@media(max-width:820px){.night .nc{right:var(--m)}}
+.rm .night{height:auto}.rm .night .stage{position:relative;height:100svh}.rm .night .dusk{opacity:1}.rm .night .nc{opacity:1}
+</style>
+<section class="night" id="night" aria-label="After dark">
+  <div class="stage">
+    <div class="bg"></div><div class="dusk" id="nDusk"></div><div class="glow" id="nGlow"></div>
+    <div class="bb" id="nBB"><img src="img/billboard.webp" width="1331" height="1997" alt="Street billboard at dusk: a dancer in silhouette with Return back to your BODY and the circled K"></div>
+    <div class="fade" id="nFade"></div><div class="nc" id="nCap"><p class="lab">After dark</p><p>The same warmth after dark: the studio’s amber light carried onto the street.</p></div>
+  </div>
+</section>
+
+<!-- ============ 11 COLOUR ============ -->
+<style>
+.colour .grid{row-gap:28px}
+.colour figure{grid-column:span 6}
+.colour figure img{width:100%}
+.colour .sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.colour .sw i{display:flex}
+.colour .sw i b{width:22px;height:22px;border-radius:50%;margin-right:-6px;border:2px solid var(--cream)}
+@media(max-width:820px){.colour figure{grid-column:1/-1}}
+</style>
+<section class="colour" id="colour"><div class="wrap">
+  <header class="g sh rv"><p class="lab">09 — Colour</p><h2>Some colour options/ bringing a little sporty, energetic vibe</h2><p class="lead">Earth, the brown and cream used throughout, stays the core. Two alternatives push it toward sport.</p></header>
+  <div class="g grid">
+    <figure><img src="img/colour_green.webp" width="688" height="516" alt="Colour exploration in deep forest green and lime across exterior, reception, studio, programmes, essentials and welcome kit"><figcaption class="sw"><i><b style="background:#263a2b"></b><b style="background:#c9df3c"></b></i>Forest &amp; lime</figcaption></figure>
+    <figure><img src="img/colour_plum.webp" width="688" height="516" alt="Colour exploration in plum and coral across the same six applications"><figcaption class="sw"><i><b style="background:#4a2238"></b><b style="background:#e4553d"></b></i>Plum &amp; coral</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ============ RECALL: Return → fully → to your → body. ============ -->
+<style>
+.seq{height:420svh;position:relative;padding:0;margin-top:var(--sec)}
+.seq .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(56px + clamp(16px,2.4vh,32px)) var(--m) clamp(18px,3vh,36px);max-width:var(--max);margin:0 auto}
+.seq .hd{display:flex;justify-content:space-between;align-items:center}
+.seq .hd h2{font-size:clamp(18px,1.6vw,26px)}
+.seq .hd .lock{font-size:clamp(24px,2vw,34px)}
+.seq .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);border-bottom:1.5px solid var(--ink);min-height:0;margin-top:clamp(12px,2vh,28px)}
+.seq .c{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);border-left:1px solid var(--rule);padding:0 1.2vw}
+.seq .c:first-child{border-left:0;padding-left:0}
+.seq .w{font-weight:500;font-size:min(5.2vw,10svh,76px);line-height:1;letter-spacing:-.025em;color:#a9a19b;transition:color .6s var(--ease)}
+.seq .c:nth-child(2) .w{margin-top:min(3vw,5.5svh)}.seq .c:nth-child(3) .w{margin-top:min(6vw,11svh)}.seq .c:nth-child(4) .w{margin-top:min(9vw,16.5svh)}
+.seq .c img{height:100%;width:100%;object-fit:contain;object-position:50% 100%;min-height:0;padding-top:2vh;opacity:.32;filter:saturate(.35);transform:translateY(1.2vh);transition:opacity .7s var(--ease),filter .7s var(--ease),transform .9s var(--ease)}
+.seq .w{display:inline-block;justify-self:start;white-space:nowrap;clip-path:inset(-10% -5% -30% -5%);transition:color .6s var(--ease),clip-path .9s var(--ease),transform .9s var(--ease),opacity .5s}
+.seq .c:not(.on):not(.done) .w{clip-path:inset(-10% -5% 110% -5%);transform:translateY(.35em);opacity:0}
+.seq .c:not(.on):not(.done) img{opacity:.14}
+.seq .c.on .w{color:var(--orange)}
+.seq .c.done .w{color:var(--ink)}
+.seq .c:nth-child(4).on .w{color:var(--brown)}
+.seq .c.on img,.seq .c.done img{opacity:1;filter:none;transform:none}
+.seq .c.done img{opacity:.62}
+.seq .ft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:1.2vh}
+.seq .ft span{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);transition:color .5s}
+.seq .ft span:not(:first-child){padding-left:1.2vw}
+.seq .ft span.on{color:var(--ink)}
+@media(max-width:820px){
+ .seq .cols{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .seq .c{grid-row:1/3;grid-column:1;border:0;padding:0;opacity:0;transition:opacity .6s}
+ .seq .c.on{opacity:1}
+ .seq .c .w{margin-top:0!important;font-size:15vw;color:var(--orange)!important}
+ .seq .c img{opacity:1;filter:none;transform:none}
+ .seq .ft{grid-template-columns:repeat(4,auto);justify-content:space-between}.seq .ft span:not(:first-child){padding-left:0}
+}
+</style>
+<section class="seq" id="seq" aria-label="Return fully to your body">
+  <div class="stage">
+    <div class="hd"><h2>KIRO, a movement studio</h2><span class="lock"><svg viewBox="-4 6.6 473.0 226" role="img" aria-label="KIRO"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/><circle cx="23" cy="139" r="23"/><path d="M210.46587030716722 229.5H246.83532423208192V104.5H210.46587030716722ZM296.43003412969284 187.90443686006824Q297.28327645051195 187.90443686006824 299.14974402730377 188.01109215017064Q301.0162116040956 188.11774744027304 302.7226962457338 188.22440273037543Q304.429180887372 188.33105802047783 306.7222696245734 188.384385665529Q309.01535836177476 188.4377133105802 311.04180887372013 188.4377133105802Q311.36177474402734 188.4377133105802 311.5750853242321 188.4377133105802Q313.6015358361775 194.94368600682594 314.7214163822526 204.59598976109214Q315.84129692832767 214.24829351535837 316.481228668942 221.12755972696246Q317.12116040955635 228.00682593856655 318.2943686006826 229.5H357.65017064846415Q355.410409556314 226.6203071672355 353.5439419795222 220.86092150170649Q351.6774744027304 215.10153583617748 350.2376279863481 209.1821672354949Q348.7977815699659 203.26279863481227 346.8779863481229 197.45008532423208Q344.95819112627987 191.63737201365188 341.4918941979522 187.37116040955632Q338.0255972696246 183.10494880546077 333.22610921501706 181.93174061433447Q342.0784982935154 176.27901023890786 347.464590443686 166.68003412969284Q352.8506825938567 157.08105802047783 352.8506825938567 144.70904436860067Q352.8506825938567 123.80460750853241 341.4918941979522 113.67235494880546Q330.1331058020478 103.5401023890785 307.09556313993176 103.5401023890785Q300.48293515358364 103.5401023890785 290.3506825938567 104.02005119453925Q280.2184300341297 104.5 275.098976109215 104.5H261.0204778156997V229.5H296.43003412969284ZM296.43003412969284 168.0665529010239V124.12457337883959H298.4564846416382Q307.52218430034134 124.12457337883959 312.375 127.804180887372Q317.2278156996587 131.4837883959044 317.2278156996587 140.76279863481227V149.18856655290102Q317.2278156996587 153.45477815699658 316.58788395904435 156.65443686006824Q315.94795221843003 159.85409556313994 314.6680887372014 161.88054607508533Q313.3882252559727 163.90699658703073 311.9483788395904 165.1868600682594Q310.5085324232082 166.46672354948805 308.3220989761092 167.05332764505118Q306.1356655290102 167.63993174061432 304.32252559726965 167.8532423208191Q302.509385665529 168.0665529010239 299.8430034129693 168.0665529010239ZM400.63225255972696 181.18515358361776V154.41467576791808Q400.63225255972696 135.11006825938566 403.3519624573379 127.80418088737201Q406.0716723549488 120.49829351535836 412.8976109215017 120.49829351535836Q419.72354948805463 120.49829351535836 422.70989761092153 127.96416382252559Q425.6962457337884 135.43003412969284 425.6962457337884 150.68174061433447V176.38566552901023Q425.6962457337884 192.06399317406144 424.3630546075085 199.90315699658703Q423.0298634812287 207.74232081911262 420.47013651877137 210.24872013651878Q417.910409556314 212.75511945392492 412.8976109215017 212.75511945392492Q406.0716723549488 212.75511945392492 403.3519624573379 205.82252559726965Q400.63225255972696 198.88993174061434 400.63225255972696 181.18515358361776ZM410.65784982935156 231.73976109215016Q423.669795221843 231.73976109215016 433.21544368600684 228.80674061433447Q442.76109215017067 225.87372013651878 448.84044368600684 220.7009385665529Q454.919795221843 215.52815699658703 458.5460750853242 207.26237201365188Q462.1723549488055 198.9965870307167 463.55887372013655 189.5042662116041Q464.9453924914676 180.01194539249147 464.9453924914676 167.2133105802048Q464.9453924914676 158.57423208191125 464.41211604095565 151.74829351535834Q463.8788395904437 144.92235494880546 462.49232081911265 137.98976109215016Q461.1058020477816 131.0571672354949 458.8127133105802 125.88438566552901Q456.51962457337885 120.71160409556313 452.733361774744 116.1254266211604Q448.9470989761092 111.53924914675767 443.8276450511945 108.65955631399316Q438.70819112627987 105.77986348122866 431.5622866894198 104.12670648464163Q424.41638225255974 102.4735494880546 415.45733788395904 102.4735494880546Q402.4453924914676 102.4735494880546 392.89974402730377 105.4598976109215Q383.35409556313994 108.44624573378839 377.32807167235495 113.67235494880546Q371.30204778156997 118.89846416382252 367.67576791808875 127.27090443686006Q364.04948805460754 135.6433447098976 362.71629692832767 145.13566552901023Q361.3831058020478 154.62798634812287 361.3831058020478 167.42662116040955Q361.3831058020478 176.06569965870307 361.91638225255974 182.94496587030716Q362.4496587030717 189.82423208191125 363.83617747440275 196.70349829351534Q365.2226962457338 203.58276450511946 367.5157849829352 208.70221843003412Q369.80887372013655 213.82167235494882 373.59513651877137 218.30119453924914Q377.38139931740614 222.7807167235495 382.50085324232083 225.660409556314Q387.6203071672355 228.5401023890785 394.71288395904435 230.13993174061432Q401.80546075085323 231.73976109215016 410.65784982935156 231.73976109215016Z"/></svg></span></div>
+    <div class="cols" id="sCols">
+      <div class="c"><span class="w">Return</span><img src="img/pose1.webp" width="599" height="803" alt="Forward fold, one arm reaching up and back"></div>
+      <div class="c"><span class="w">fully</span><img src="img/pose2.webp" width="433" height="906" alt="Standing split with one hand on a block"></div>
+      <div class="c"><span class="w">to your</span><img src="img/pose3.webp" width="502" height="953" alt="One-hand cartwheel, legs split"></div>
+      <div class="c"><span class="w">body.</span><img src="img/pose4.webp" width="670" height="885" alt="One-arm handstand, legs wide"></div>
+    </div>
+    <div class="ft" id="sFt"><span>01 Reach</span><span>02 Balance</span><span>03 Extension</span><span>04 Control</span></div>
+  </div>
+</section>
+
+<!-- ============ FIN ============ -->
+<style>
+.fin{min-height:100svh;padding:0;display:grid;place-items:center;text-align:center}
+.fin .kbtn{all:unset;cursor:pointer;display:block;padding:14px;border-radius:14px;color:var(--brown);-webkit-tap-highlight-color:transparent}
+.fin .kbtn:focus-visible{outline:2px solid var(--orange);outline-offset:6px}
+.fin .kbtn svg{display:block;height:clamp(84px,8.4vw,140px);width:auto;fill:currentColor;overflow:visible}
+.fin .kbtn .kk{transform-box:view-box;transform-origin:22% 99%}
+.fin .kbtn .kd{transform-box:fill-box;transform-origin:50% 50%}
+.fin .kbtn .ltr{transform-box:fill-box;transform-origin:50% 100%}
+.fin .kbtn.g .kk{animation:kWob 1.6s cubic-bezier(.36,0,.2,1)}
+.fin .kbtn.g .kd{animation:kHop 1.6s cubic-bezier(.36,0,.2,1)}
+.fin .kbtn.g .ltr{animation:kWave 1.3s cubic-bezier(.36,0,.2,1) both}
+.fin .kbtn.g .ltr:nth-of-type(2){animation-delay:.09s}.fin .kbtn.g .ltr:nth-of-type(3){animation-delay:.18s}
+@keyframes kWob{0%{transform:none}16%{transform:rotate(-5deg) scale(1.01,.985)}34%{transform:rotate(3.5deg) scale(.995,1.01)}52%{transform:rotate(-2deg)}70%{transform:rotate(1deg)}86%{transform:rotate(-.4deg)}100%{transform:none}}
+@keyframes kHop{0%{transform:none}18%{transform:translateY(-26%)}36%{transform:translateY(3%) scale(1.06,.94)}54%{transform:translateY(-9%)}72%{transform:translateY(1%)}100%{transform:none}}
+@keyframes kWave{0%{transform:none}30%{transform:translateY(-9%) scale(1,1.03)}55%{transform:translateY(2%) scale(1.02,.98)}78%{transform:translateY(-2%)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.fin .kbtn.g *{animation:none!important}}
+</style>
+<section class="fin" id="fin"><div class="wrap">
+  <button type="button" class="kbtn" id="finK" aria-label="KIRO. Touch it."><svg viewBox="-4 6.6 473.0 226" role="img" aria-label="KIRO"><g class="kk"><path d="M179.50 224.49C173.63 223.86 168.08 222.11 162.52 219.14C159.25 217.39 157.95 216.35 156.12 214.00C154.42 211.82 154.25 211.51 149.46 202.00C141.08 185.35 138.03 180.50 131.74 173.88C130.48 172.55 129.23 171.22 128.97 170.93C128.36 170.24 124.57 167.07 122.72 165.71C117.91 162.16 112.65 159.47 107.51 157.94C98.78 155.34 91.01 156.60 85.22 161.55C81.87 164.42 79.04 170.68 78.39 176.69C77.70 182.96 77.83 195.77 78.70 207.39C79.22 214.25 78.76 216.29 76.58 216.94C75.84 217.16 72.87 217.19 71.09 217.00C70.46 216.94 67.18 216.82 63.81 216.75C51.07 216.47 44.82 216.27 44.31 216.12C42.51 215.59 42.27 214.39 43.31 211.12C44.28 208.07 44.73 206.58 44.99 205.56C45.13 205.01 45.33 204.31 45.44 204.00C45.55 203.69 45.81 202.71 46.01 201.81C46.21 200.92 46.48 199.74 46.62 199.19C46.87 198.16 46.96 197.72 47.95 192.62C49.12 186.58 49.95 181.45 50.38 177.53C50.45 176.90 50.70 175.01 50.94 173.34C51.17 171.68 51.42 169.69 51.49 168.94C51.62 167.47 52.22 162.69 52.31 162.38C52.34 162.27 52.45 161.34 52.56 160.31C52.66 159.28 52.83 157.82 52.93 157.06C53.25 154.58 54.00 145.65 54.44 139.06C54.55 137.41 54.69 135.37 54.76 134.52C54.82 133.68 54.88 132.40 54.88 131.67C54.87 130.95 54.93 129.56 54.99 128.59C55.06 127.61 55.18 125.69 55.25 124.31C55.33 122.94 55.49 120.88 55.62 119.75C55.75 118.62 55.95 116.65 56.06 115.38C56.17 114.10 56.35 112.56 56.46 111.94C56.56 111.32 56.78 109.97 56.94 108.94C57.79 103.36 60.37 91.84 61.74 87.44C63.38 82.17 63.91 80.59 65.13 77.25C66.44 73.66 69.09 67.19 69.90 65.56C70.15 65.08 70.47 64.38 70.63 64.00C71.18 62.70 75.95 53.62 77.00 51.88C78.30 49.72 83.04 42.25 83.62 41.44C84.82 39.76 86.87 36.87 87.64 35.78C88.57 34.46 90.42 32.07 92.30 29.75C93.11 28.75 94.31 27.26 94.97 26.44C95.63 25.61 96.68 24.38 97.31 23.70C97.93 23.02 98.88 21.95 99.43 21.32C103.08 17.13 107.86 12.55 109.29 11.87C111.93 10.61 113.58 10.66 116.44 12.07C119.68 13.68 123.37 16.49 127.14 20.25C130.21 23.31 132.46 25.97 134.38 28.82C137.86 33.99 137.57 36.19 132.73 41.20C131.56 42.41 130.04 44.08 129.35 44.92C128.66 45.75 127.35 47.25 126.43 48.25C125.52 49.25 124.36 50.58 123.85 51.21C123.35 51.84 122.49 52.85 121.95 53.46C121.41 54.07 120.44 55.21 119.81 56.00C119.17 56.79 118.19 58.00 117.62 58.69C117.06 59.38 116.29 60.36 115.91 60.88C115.52 61.39 114.84 62.26 114.38 62.81C113.27 64.14 111.05 67.13 109.00 70.06C108.09 71.37 107.10 72.75 106.82 73.12C105.90 74.33 103.81 77.50 100.32 82.94C98.88 85.19 95.46 91.74 92.91 97.14C91.72 99.66 89.85 104.18 88.63 107.50C88.16 108.77 87.53 110.43 87.22 111.19C86.63 112.64 85.54 115.88 84.56 119.12C84.24 120.19 83.82 121.57 83.62 122.19C82.77 124.91 82.25 126.94 80.95 132.56C79.36 139.49 79.88 142.47 82.62 142.22C84.13 142.08 86.44 140.12 88.72 137.04C90.21 135.03 93.27 129.50 94.13 127.25C94.67 125.83 97.15 121.40 98.67 119.12C100.13 116.93 103.66 113.33 106.15 111.49C112.10 107.08 120.14 104.44 129.73 103.75C136.51 103.26 147.62 106.04 155.06 110.10C159.91 112.73 160.82 113.56 160.97 115.46C161.14 117.52 160.24 118.60 156.07 121.32C155.34 121.80 154.03 122.66 153.15 123.24C152.28 123.82 151.06 124.59 150.44 124.95C149.82 125.30 148.72 125.96 148.00 126.40C145.71 127.82 140.83 130.35 138.56 131.31C137.88 131.61 136.97 131.99 136.56 132.17C134.57 133.03 132.18 133.91 128.03 135.31C122.74 137.10 122.61 137.17 122.80 137.92C122.89 138.29 123.23 138.43 124.77 138.74C128.56 139.51 136.04 141.82 139.25 143.21C151.75 148.63 160.83 154.53 170.81 163.77C180.74 172.95 189.27 184.43 195.43 196.94C202.20 210.66 203.45 216.60 200.43 220.57C198.07 223.66 188.49 225.46 179.50 224.49Z"/></g><circle class="kd" cx="23" cy="139" r="23"/><path class="ltr" d="M210.46587030716722 229.5H246.83532423208192V104.5H210.46587030716722Z"/><path class="ltr" d="M296.43003412969284 187.90443686006824Q297.28327645051195 187.90443686006824 299.14974402730377 188.01109215017064Q301.0162116040956 188.11774744027304 302.7226962457338 188.22440273037543Q304.429180887372 188.33105802047783 306.7222696245734 188.384385665529Q309.01535836177476 188.4377133105802 311.04180887372013 188.4377133105802Q311.36177474402734 188.4377133105802 311.5750853242321 188.4377133105802Q313.6015358361775 194.94368600682594 314.7214163822526 204.59598976109214Q315.84129692832767 214.24829351535837 316.481228668942 221.12755972696246Q317.12116040955635 228.00682593856655 318.2943686006826 229.5H357.65017064846415Q355.410409556314 226.6203071672355 353.5439419795222 220.86092150170649Q351.6774744027304 215.10153583617748 350.2376279863481 209.1821672354949Q348.7977815699659 203.26279863481227 346.8779863481229 197.45008532423208Q344.95819112627987 191.63737201365188 341.4918941979522 187.37116040955632Q338.0255972696246 183.10494880546077 333.22610921501706 181.93174061433447Q342.0784982935154 176.27901023890786 347.464590443686 166.68003412969284Q352.8506825938567 157.08105802047783 352.8506825938567 144.70904436860067Q352.8506825938567 123.80460750853241 341.4918941979522 113.67235494880546Q330.1331058020478 103.5401023890785 307.09556313993176 103.5401023890785Q300.48293515358364 103.5401023890785 290.3506825938567 104.02005119453925Q280.2184300341297 104.5 275.098976109215 104.5H261.0204778156997V229.5H296.43003412969284ZM296.43003412969284 168.0665529010239V124.12457337883959H298.4564846416382Q307.52218430034134 124.12457337883959 312.375 127.804180887372Q317.2278156996587 131.4837883959044 317.2278156996587 140.76279863481227V149.18856655290102Q317.2278156996587 153.45477815699658 316.58788395904435 156.65443686006824Q315.94795221843003 159.85409556313994 314.6680887372014 161.88054607508533Q313.3882252559727 163.90699658703073 311.9483788395904 165.1868600682594Q310.5085324232082 166.46672354948805 308.3220989761092 167.05332764505118Q306.1356655290102 167.63993174061432 304.32252559726965 167.8532423208191Q302.509385665529 168.0665529010239 299.8430034129693 168.0665529010239Z"/><path class="ltr" d="M400.63225255972696 181.18515358361776V154.41467576791808Q400.63225255972696 135.11006825938566 403.3519624573379 127.80418088737201Q406.0716723549488 120.49829351535836 412.8976109215017 120.49829351535836Q419.72354948805463 120.49829351535836 422.70989761092153 127.96416382252559Q425.6962457337884 135.43003412969284 425.6962457337884 150.68174061433447V176.38566552901023Q425.6962457337884 192.06399317406144 424.3630546075085 199.90315699658703Q423.0298634812287 207.74232081911262 420.47013651877137 210.24872013651878Q417.910409556314 212.75511945392492 412.8976109215017 212.75511945392492Q406.0716723549488 212.75511945392492 403.3519624573379 205.82252559726965Q400.63225255972696 198.88993174061434 400.63225255972696 181.18515358361776ZM410.65784982935156 231.73976109215016Q423.669795221843 231.73976109215016 433.21544368600684 228.80674061433447Q442.76109215017067 225.87372013651878 448.84044368600684 220.7009385665529Q454.919795221843 215.52815699658703 458.5460750853242 207.26237201365188Q462.1723549488055 198.9965870307167 463.55887372013655 189.5042662116041Q464.9453924914676 180.01194539249147 464.9453924914676 167.2133105802048Q464.9453924914676 158.57423208191125 464.41211604095565 151.74829351535834Q463.8788395904437 144.92235494880546 462.49232081911265 137.98976109215016Q461.1058020477816 131.0571672354949 458.8127133105802 125.88438566552901Q456.51962457337885 120.71160409556313 452.733361774744 116.1254266211604Q448.9470989761092 111.53924914675767 443.8276450511945 108.65955631399316Q438.70819112627987 105.77986348122866 431.5622866894198 104.12670648464163Q424.41638225255974 102.4735494880546 415.45733788395904 102.4735494880546Q402.4453924914676 102.4735494880546 392.89974402730377 105.4598976109215Q383.35409556313994 108.44624573378839 377.32807167235495 113.67235494880546Q371.30204778156997 118.89846416382252 367.67576791808875 127.27090443686006Q364.04948805460754 135.6433447098976 362.71629692832767 145.13566552901023Q361.3831058020478 154.62798634812287 361.3831058020478 167.42662116040955Q361.3831058020478 176.06569965870307 361.91638225255974 182.94496587030716Q362.4496587030717 189.82423208191125 363.83617747440275 196.70349829351534Q365.2226962457338 203.58276450511946 367.5157849829352 208.70221843003412Q369.80887372013655 213.82167235494882 373.59513651877137 218.30119453924914Q377.38139931740614 222.7807167235495 382.50085324232083 225.660409556314Q387.6203071672355 228.5401023890785 394.71288395904435 230.13993174061432Q401.80546075085323 231.73976109215016 410.65784982935156 231.73976109215016Z"/></svg></button>
+</div></section>
+</main>
+
+<script src="js/flubber.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add('js'); if(RM) root.classList.add('rm');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const rng=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(c1,c2,t)=>`rgb(${c1.map((v,i)=>Math.round(lerp(v,c2[i],t))).join(',')})`;
+const CREAM=[249,243,238], WARM=[92,48,32], DARK=[27,26,25];
+const room=t=>t<.5?mix(CREAM,WARM,ease(t*2)):mix(WARM,DARK,ease((t-.5)*2));
+const V=root.dataset.v||'b';
+const CFG={a:{framed:1,ins:[.09,.08],k:.14,nz:1.22},b:{framed:0,ins:[0,0],k:.1,nz:1.55},c:{framed:1,ins:[.11,.1],k:.16,nz:1.15}}[V];
+// scroll-linked values ease toward the scroll position instead of snapping to it
+const SM={};let settling=false;
+const sm=(key,target)=>{if(RM)return target;let v=SM[key];if(v===undefined)v=target;v=lerp(v,target,CFG.k);if(Math.abs(v-target)<.0004)v=target;else settling=true;SM[key]=v;return v};
+$$('.vsw button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===V);b.addEventListener('click',()=>{try{localStorage.setItem('kiroV',b.dataset.v)}catch(e){}location.hash='v='+b.dataset.v;location.reload()})});
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,el.offsetHeight-innerHeight))};
+const near=el=>{const r=el.getBoundingClientRect();return r.bottom>-innerHeight*.2&&r.top<innerHeight*1.2};
+
+/* ---------- typed line on the landing ---------- */
+const typed=$('#hTyped'), TXT='Return back\nto your..';
+if(RM){typed.textContent=TXT}
+else{let i=0;const caret=document.createElement('i');
+ const tick=()=>{typed.textContent=TXT.slice(0,i);typed.appendChild(caret);if(i++<TXT.length)setTimeout(tick,i===12?260:70+Math.random()*50)};
+ setTimeout(tick,500)}
+
+/* ---------- the small figure in the posture card ---------- */
+const NS='http://www.w3.org/2000/svg', mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e};
+const f1=v=>v.toFixed(1);
+const LB={T:168,N:52,HR:27,UA:100,FA:94,TH:158,SH:154},FLOOR=716,CX=430;
+const P4=[
+ {n:'01 / FORWARD FOLD',f:1,T:62,H:78,aA:[-38,-42],aB:[122,128],lA:[90,91],lB:[88,89],ch:[['ankleA','kneeA','hip'],['chest','elbowA','wristA'],['hip','chest','elbowB','wristB']]},
+ {n:'02 / STANDING SPLIT',f:1,T:32,H:22,aA:[76,86],aB:[70,84],lA:[263,266],lB:[90,90],ch:[['ankleB','kneeB','hip','kneeA','ankleA'],['hip','chest','elbowA','wristA']]},
+ {n:'03 / SPLIT HANDSTAND',f:-1,T:90,H:90,aA:[95,92],aB:[84,87],lA:[268,270],lB:[148,152],ch:[['ankleA','kneeA','hip','chest','elbowA','wristA'],['hip','kneeB','ankleB']]},
+ {n:'04 / CARTWHEEL',f:-1,T:100,H:92,aA:[92,90],aB:[28,58],lA:[238,236],lB:[338,344],ch:[['wristA','elbowA','chest','hip','kneeA','ankleA'],['hip','kneeB','ankleB'],['chest','elbowB','wristB']]}];
+const Dg=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)],addv=(p,l,a)=>{const d=Dg(a);return[p[0]+l*d[0],p[1]+l*d[1]]},angl=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,pt=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+function fk(q){const hip=[0,0],chest=addv(hip,LB.T,q.T),head=addv(chest,LB.N,q.H),elbowA=addv(chest,LB.UA,q.aA[0]),wristA=addv(elbowA,LB.FA,q.aA[1]),elbowB=addv(chest,LB.UA,q.aB[0]),wristB=addv(elbowB,LB.FA,q.aB[1]),kneeA=addv(hip,LB.TH,q.lA[0]),ankleA=addv(kneeA,LB.SH,q.lA[1]),kneeB=addv(hip,LB.TH,q.lB[0]),ankleB=addv(kneeB,LB.SH,q.lB[1]);
+ const J={hip,chest,head,elbowA,wristA,elbowB,wristB,kneeA,ankleA,kneeB,ankleB};let my=-1e9,x0=1e9,x1=-1e9;
+ for(const k in J){const r=k==='head'?LB.HR:k.startsWith('wrist')?6:k.startsWith('ankle')?9:22;my=Math.max(my,J[k][1]+r);x0=Math.min(x0,J[k][0]);x1=Math.max(x1,J[k][0])}
+ const dx=CX-(x0+x1)/2,dy=FLOOR-my;for(const k in J)J[k]=[J[k][0]+dx,J[k][1]+dy];J.w=x1-x0;J.f=q.f;return J}
+const pmix=(a,b,t)=>{const o={T:lerp(a.T,b.T,t),H:lerp(a.H,b.H,t),f:t<.5?a.f:b.f};for(const k of['aA','aB','lA','lB'])o[k]=[lerp(a[k][0],b[k][0],t),lerp(a[k][1],b[k][1],t)];return o};
+const capsule=(par,r1,r2)=>{const e=mk('path',{},par);e._r=[r1,r2];return e};
+const setCap=(e,a,b,r1=e._r[0],r2=e._r[1])=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1e-3,t=Math.atan2(dy,dx),ph=Math.acos(clamp((r1-r2)/d,-1,1)),c=Math.cos,s=Math.sin;
+ e.setAttribute('d',`M${f1(a[0]+r1*c(t+ph))} ${f1(a[1]+r1*s(t+ph))}L${f1(b[0]+r2*c(t+ph))} ${f1(b[1]+r2*s(t+ph))}A${r2} ${r2} 0 0 0 ${f1(b[0]+r2*c(t-ph))} ${f1(b[1]+r2*s(t-ph))}L${f1(a[0]+r1*c(t-ph))} ${f1(a[1]+r1*s(t-ph))}A${r1} ${r1} 0 1 0 ${f1(a[0]+r1*c(t+ph))} ${f1(a[1]+r1*s(t+ph))}Z`)};
+const ell=(par,rx,ry)=>mk('ellipse',{rx,ry},par), setEll=(e,c,a)=>{e.setAttribute('cx',f1(c[0]));e.setAttribute('cy',f1(c[1]));e.setAttribute('transform',`rotate(${f1(a)} ${f1(c[0])} ${f1(c[1])})`)};
+const limb=par=>({thU:capsule(par,29,20),thL:capsule(par,20,14),calf:capsule(par,14,18),shin:capsule(par,17,8.5),foot:ell(par,19,7.5),uaU:capsule(par,14.5,11.5),fa:capsule(par,11.5,7),hand:ell(par,13,7)});
+const makeRig=(pf,pn,pk)=>({far:limb(pf),near:limb(pn),torsoL:capsule(pn,29,24),torsoU:capsule(pn,24,31),shoulder:capsule(pn,30,27),neck:capsule(pn,8.5,8.5),glute:mk('circle',{r:29},pn),head:ell(pn,22,LB.HR),bun:mk('circle',{r:12},pk),shortsL:capsule(pk,27,29),shortsT:capsule(pk,28,23),kGlute:mk('circle',{r:29},pk),farShorts:capsule(pf,27,22)});
+function drawLimbs(g,J,s){const hip=J.hip,knee=J['knee'+s],ankle=J['ankle'+s],ch=J.chest,el=J['elbow'+s],wr=J['wrist'+s];
+ setCap(g.thU,hip,pt(hip,knee,.55));setCap(g.thL,pt(hip,knee,.5),knee);setCap(g.calf,knee,pt(knee,ankle,.32));setCap(g.shin,pt(knee,ankle,.3),ankle);
+ const sa=angl(knee,ankle),down=sa>45&&sa<135&&ankle[1]>FLOOR-40,fa=down?(J.f>0?0:180):sa,fd=Dg(fa);setEll(g.foot,[ankle[0]+fd[0]*(down?12:10),ankle[1]+fd[1]*(down?12:10)+(down?3:0)],fa);
+ setCap(g.uaU,ch,el);setCap(g.fa,el,wr);const ha=angl(el,wr),hd=Dg(ha);setEll(g.hand,[wr[0]+hd[0]*9,wr[1]+hd[1]*9],ha)}
+function drawRig(R,J){drawLimbs(R.far,J,'B');drawLimbs(R.near,J,'A');
+ const mid=pt(J.hip,J.chest,.48);setCap(R.torsoL,J.hip,mid);setCap(R.torsoU,mid,pt(J.hip,J.chest,.92));setCap(R.shoulder,pt(J.hip,J.chest,.8),J.chest,30,26);setCap(R.neck,J.chest,pt(J.chest,J.head,.8));
+ R.glute.setAttribute('cx',f1(J.hip[0]));R.glute.setAttribute('cy',f1(J.hip[1]));const ha=angl(J.chest,J.head);setEll(R.head,J.head,ha-90);
+ const back=addv(J.head,LB.HR*.9,ha+(J.f>0?-128:128));R.bun.setAttribute('cx',f1(back[0]));R.bun.setAttribute('cy',f1(back[1]));
+ setCap(R.shortsL,pt(J.hip,J.chest,.14),J.hip,27,29);setCap(R.shortsT,J.hip,pt(J.hip,J.kneeA,.24),28,23);R.kGlute.setAttribute('cx',f1(J.hip[0]));R.kGlute.setAttribute('cy',f1(J.hip[1]));setCap(R.farShorts,J.hip,pt(J.hip,J.kneeB,.24),27,22)}
+const smooth=pts=>{let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];d+=`C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`}return d};
+const live=makeRig($('#farM'),$('#nearM'),$('#kitM')), shadowE=$('#mvShadow');
+const ghosts=[0,1,2].map(()=>{const g=mk('g',{filter:'url(#ghost)',fill:'#fff'},$('#mvGhosts'));return{g,r:makeRig(g,g,g)}});
+const surf=P4.map(q=>q.ch.map(()=>mk('path',{pathLength:1,'stroke-width':40,stroke:'#ff7a2e','stroke-opacity':.4},$('#mvSurf'))));
+
+/* ---------- OPENING: one stage, one scroll ---------- */
+const hero=$('#open'), stage=$('#hStage'), clip=$('#hClip'), plate=$('#hPlate'), base=$('#hBase'), lines=$('#hLines'),
+ rv=$$('#hReveal path'), kf=$('#hKf'), df=$('#hDf'), ko=$('#hKo'), dO=$('#hDo'),
+ land=$('#hLand'), word=$('#hWord'), fig=$('#hFig'), cap=$('#hCap'), end=$('#hEnd'),
+ iStage=$('.istage'), iCopy=$('#iCopy'), iCard=$('#iCard'), iPh=$$('#iPh img'), iMv=$('#iMv'), iName=$('#iName'), iHd=$('#iCard .hd'), iFloor=$('#iCard .floor'), iPhW=$('#iPh'), iMvCap=$('#iMv .cap');
+const landBits=[...land.children].filter(e=>e!==fig&&e!==word);
+let L={}, iShown=-1;
+function layout(){
+ const W=stage.clientWidth,H=stage.clientHeight;
+ const port=W/H<1.15, fi=port?{t:0,l:0}:{t:H*CFG.ins[0],l:W*CFG.ins[1]}, F={l:fi.l,t:fi.t,r:fi.l,b:fi.t,w:W-2*fi.l,h:H-2*fi.t};
+ let s0,tx0,ty0;if(!port){s0=Math.max(F.w/1453,F.h/851);tx0=F.l+F.w/2-726*s0;ty0=F.t+F.h/2-425*s0}else{s0=W*1.5/1453;tx0=W/2-700*s0;ty0=H*.44-420*s0}
+ const b=kf.getBBox(),x1=Math.min(b.x,310),x2=b.x+b.width,y1=Math.min(b.y,337),y2=b.y+b.height,kh=y2-y1,kw=x2-x1,th=Math.min(H*.36,W*.55*kh/kw);
+ const s1=th/kh,tx1=W/2-(x1+kw/2)*s1,ty1=H*.43-(y1+kh/2)*s1;
+ const keep=iCard.style.transform,kc=iCard.style.clipPath,kp=iPhW.style.transform;iCard.style.transform='none';iCard.style.clipPath='none';iPhW.style.transform='none';
+ const sr=stage.getBoundingClientRect(),cr=iCard.getBoundingClientRect(),pr=$('#iPh').getBoundingClientRect();
+ const kfig=fig.style.transform;fig.style.transform='translateX(-50%)';const fr=fig.getBoundingClientRect();fig.style.transform=kfig;
+ iCard.style.transform=keep;iCard.style.clipPath=kc;iPhW.style.transform=kp;
+ const ph={l:pr.left-sr.left,t:pr.top-sr.top,r:sr.right-pr.right,b:sr.bottom-pr.bottom};
+ const dx=W>820?W/2-(cr.left-sr.left+cr.width/2):0;
+ // where the handstand stands, expressed inside the card's starting box
+ const cs={l:cr.left+dx,t:cr.top,r:cr.right+dx,b:cr.bottom};
+ const fc={t:Math.max(0,fr.top-cs.t),r:Math.max(0,cs.r-fr.right),b:Math.max(0,cs.b-fr.bottom),l:Math.max(0,fr.left-cs.l)};
+ L={W,H,s0,tx0,ty0,s1,tx1,ty1,F,ph,fc,dx,phx:0};
+ cap.style.top=CFG.framed&&!port?(F.t+28)+'px':'';cap.style.right=CFG.framed&&!port?(F.l+32)+'px':'';
+}
+function heroFrame(){
+ if(!near(hero))return;
+ const P=sm('hero',prog(hero)), A=rng(P,0,.56), B=rng(P,.56,1);
+ // 1 · the landing gives way to the posture study
+ landBits.forEach(e=>e.style.opacity=1-rng(A,.03,.1));
+ word.style.opacity=1-rng(A,.04,.13);
+ const fo=ease(rng(A,.05,.16));
+ fig.style.opacity=1-ease(rng(A,.07,.16));
+ fig.style.transform=`translateX(-50%) translateY(${fo*-4}svh) scale(${1-.16*fo})`;
+ const c1=ease(rng(A,.07,.16)), bx=ease(rng(A,.16,.22)), c2=ease(rng(A,.23,.31)), g=ease(rng(A,.84,1));
+ // the silhouette arrives alone at the centre, then the card is drawn around it, then it slides aside
+ iCard.style.opacity=1-rng(A,.86,.95);
+ iCard.style.transform=`translateX(${L.dx*(1-c2)}px)`;
+ iCard.style.backgroundColor=`rgba(251,247,243,${bx})`;
+ iCard.style.boxShadow=`0 1px 0 rgba(0,0,0,${.03*bx}),0 30px 60px -40px rgba(80,40,20,${.35*bx})`;
+ iHd.style.opacity=bx; iFloor.style.borderBottomColor=`rgba(17,17,17,${.22*bx})`;
+ iPhW.style.opacity=c1;
+ iPhW.style.transform=`translateX(${L.phx*(1-bx)}px) scale(${1+.04*(1-c1)})`;
+ iCopy.style.opacity=c2*(1-rng(A,.8,.88));
+ iCopy.style.transform=`translateY(${(1-c2)*24}px)`;
+ iStage.style.visibility=A>=.999?'hidden':'visible';
+ // 2 · postures, one at a time; the figure moves between them
+ // the moving figure arrives beside the silhouette, so the card forms around both
+ iMv.style.opacity=ease(rng(A,.11,.17))*(1-rng(A,.82,.86));
+ iMv.style.transform=`translateX(${L.phx*(1-bx)}px)`;
+ iMv.style.borderLeftColor=`rgba(17,17,17,${.14*bx})`;
+ iMvCap.style.opacity=bx;
+ const n=P4.length, raw=rng(A,.3,.8)*(n-1), fl=Math.min(Math.floor(raw),n-2), fr=raw-fl, t=ease(rng(fr,.3,.7));
+ const J=fk(pmix(P4[fl],P4[fl+1],t)); drawRig(live,J); shadowE.setAttribute('rx',f1(Math.max(70,J.w*.5)));
+ const moving=Math.sin(Math.PI*clamp(t));
+ ghosts.forEach((G,k)=>{const tk=t-(k+1)*.14,o=moving*(.16-k*.04)*(tk>-.05?1:0);G.g.style.display=o>.005?'':'none';if(o>.005){G.g.setAttribute('opacity',o.toFixed(3));drawRig(G.r,fk(pmix(P4[fl],P4[fl+1],clamp(tk))))}});
+ const ni=Math.round(raw), dd=raw-ni; let a=dd<0?rng(dd,-.3,-.12):1-rng(dd,.12,.3); if(ni===n-1&&dd>=0)a=1;
+ surf.forEach((S,i)=>S.forEach((el,j)=>{if(i!==ni){el.style.display='none';return}el.style.display='';el.setAttribute('d',smooth(P4[i].ch[j].map(k=>J[k])));el.style.strokeDashoffset=1-rng(a,j*.15,.6+j*.15)}));
+ if(iShown!==ni){iShown=ni;iPh.forEach((im,i)=>im.classList.toggle('on',i===ni));iName.textContent=P4[ni].n}
+ // 3 · the card opens into the dancer
+ // the dancer first appears inside the card's photo window, then the window opens to the frame
+ const C=L.ph, Fr=L.F, rad=CFG.framed?4:0;
+ clip.style.opacity=ease(rng(A,.78,.86));
+ clip.style.clipPath=`inset(${lerp(C.t,Fr.t,g)}px ${lerp(C.r,Fr.r,g)}px ${lerp(C.b,Fr.b,g)}px ${lerp(C.l,Fr.l,g)}px round ${lerp(8,rad,g)}px)`;
+ iPh.forEach(im=>im.style.opacity=im.classList.contains('on')?1-ease(rng(A,.8,.86)):'');
+ // 4 · hand-drawn lines, the K traced, filled, then the photograph leaves
+ const rr=rng(B,.04,.32);
+ rv.forEach((el,i)=>{const q=clamp(rr*rv.length-i);el.style.strokeDashoffset=1-q;el.style.visibility=q>0?'visible':'hidden'});
+ const o=ease(rng(B,.32,.46)), f=ease(rng(B,.44,.54)), c=ease(rng(B,.54,.68));
+ lines.style.opacity=rr>0?1-rng(B,.44,.54):0;
+ ko.style.strokeDashoffset=dO.style.strokeDashoffset=1-o; ko.style.strokeOpacity=dO.style.strokeOpacity=1-f;
+ kf.style.fillOpacity=df.style.fillOpacity=f;
+ base.style.opacity=1-c; base.style.filter=`brightness(${1-.35*f})`;
+ clip.style.backgroundColor=`rgba(27,26,25,${1-c})`;
+ stage.style.setProperty('--hb',CFG.framed?'#f9f3ee':(B>0?room(1-c):room(g)));
+ const tt=ease(rng(B,.66,.86));
+ plate.style.transform=`translate(${lerp(L.tx0,L.tx1,tt)}px,${lerp(L.ty0,L.ty1,tt)}px) scale(${lerp(L.s0,L.s1,tt)})`;
+ cap.style.opacity=rng(B,.02,.08)*(1-rng(B,.4,.46));
+ end.style.opacity=rng(B,.84,.94); end.style.transform=`translateY(${(1-rng(B,.84,.94))*16}px)`;
+}
+
+/* ---------- top bar: appears after the opening; its K balances with your scroll ---------- */
+const bar=$('.bar'), barK=$('#barK');
+let lastY=scrollY, vel=0, ang=0, angV=0;
+function barFrame(){
+ bar.classList.toggle('show',scrollY>hero.offsetTop+hero.offsetHeight-innerHeight*.6);
+ const dy=scrollY-lastY; lastY=scrollY; vel=lerp(vel,dy,.25);
+ angV+=(clamp(-vel*.35,-10,10)-ang)*.12; angV*=.78; ang+=angV;
+ barK.style.transform=`rotate(${ang.toFixed(2)}deg)`;
+}
+
+/* ---------- 02 · the room opens, then the lights go down; your pointer is the light ---------- */
+const feel=$('#feel'), fA=$('#fA'), fB=$('#fB'), fL=$('#fL'), fHint=$('#fHint'), fFrame=$('#fFrame');
+let lit=0, lastPtr=0, lx=50, ly=45, tlx=50, tly=45;
+fFrame.addEventListener('pointermove',e=>{const r=fFrame.getBoundingClientRect();tlx=(e.clientX-r.left)/r.width*100;tly=(e.clientY-r.top)/r.height*100;lastPtr=performance.now();req()});
+function feelFrame(){
+ if(!near(feel))return false;
+ const p=sm('feel',prog(feel)), r=ease(rng(p,0,.42)), x=ease(rng(p,.52,.68));
+ fA.style.clipPath=`inset(${16*(1-r)}% ${30*(1-r)}% round ${12*(1-r)+3}px)`;
+ fA.style.transform=`scale(${1.14-.14*r})`;
+ fA.style.opacity=1-x; fB.style.opacity=x; fL.style.opacity=x; lit=x;
+ fHint.style.opacity=rng(p,.64,.72);
+ if(x<=0)return false;
+ const now=performance.now();
+ if(now-lastPtr>2200){const s=now/1000;tlx=50+30*Math.sin(s*.45);tly=46+14*Math.sin(s*.7+1)}
+ lx=lerp(lx,tlx,.12); ly=lerp(ly,tly,.12);
+ fL.style.setProperty('--lx',lx.toFixed(2)+'%'); fL.style.setProperty('--ly',ly.toFixed(2)+'%');
+ return true;
+}
+
+/* ---------- 05 · the K changes shape: study 1 → study 2 → final ---------- */
+const KM=[{"d": "M 200.32 240.89 C 199.62 240.85 198.34 240.67 197.47 240.49 C 196.59 240.33 195.47 240.13 194.98 240.07 C 192.15 239.66 186.33 237.53 183.27 235.78 C 179.11 233.40 175.17 229.81 170.73 224.30 C 170.02 223.42 169.04 222.22 168.53 221.63 C 168.03 221.04 167.20 220.01 166.69 219.32 C 165.57 217.82 163.33 215.04 161.26 212.58 C 160.41 211.58 159.16 210.05 158.47 209.19 C 147.03 194.88 135.08 184.47 123.24 178.48 C 111.81 172.70 99.51 173.15 91.60 179.65 C 86.79 183.61 83.84 190.87 82.71 201.54 C 82.63 202.22 82.47 203.55 82.35 204.50 C 82.22 205.45 82.01 207.42 81.87 208.88 C 81.74 210.35 81.52 212.28 81.40 213.15 C 81.27 214.03 81.06 215.80 80.92 217.07 C 80.46 221.41 79.41 227.10 78.69 229.16 C 76.93 234.23 74.07 235.76 65.45 236.27 C 58.71 236.67 58.32 236.67 52.89 236.32 C 45.77 235.87 42.73 234.55 41.79 231.52 C 41.24 229.75 41.57 228.39 44.62 219.97 C 45.79 216.71 46.53 214.48 47.14 212.30 C 47.47 211.10 47.91 209.58 48.11 208.88 C 48.31 208.20 48.56 207.24 48.69 206.76 C 49.05 205.19 49.74 202.47 50.10 201.18 C 50.29 200.50 50.55 199.34 50.69 198.61 C 50.83 197.88 51.01 197.07 51.10 196.80 C 51.20 196.52 51.39 195.71 51.52 194.98 C 51.66 194.25 51.90 193.18 52.05 192.59 C 52.21 192.00 52.42 190.99 52.53 190.33 C 52.63 189.69 52.84 188.59 53.00 187.90 C 53.15 187.22 53.37 186.02 53.48 185.24 C 53.58 184.45 53.80 183.24 53.96 182.53 C 54.12 181.82 54.34 180.69 54.43 180.00 C 54.53 179.32 54.77 177.90 54.96 176.83 C 55.14 175.78 55.33 174.55 55.37 174.09 C 55.42 173.64 55.64 172.14 55.86 170.77 C 56.07 169.40 56.31 167.82 56.38 167.27 C 56.45 166.72 56.61 165.68 56.74 164.96 C 56.86 164.25 57.11 162.59 57.27 161.29 C 57.44 159.98 57.63 158.70 57.69 158.43 C 57.75 158.16 57.93 157.07 58.09 156.00 C 58.25 154.93 58.49 153.55 58.63 152.92 C 58.77 152.31 58.96 151.13 59.05 150.33 C 59.16 149.51 59.39 147.98 59.58 146.94 C 59.77 145.90 59.99 144.59 60.07 144.04 C 60.13 143.49 60.32 142.49 60.48 141.85 C 60.63 141.19 60.86 139.98 61.00 139.14 C 61.14 138.32 61.30 137.49 61.37 137.32 C 61.43 137.15 61.61 136.28 61.77 135.39 C 61.93 134.50 62.25 133.03 62.48 132.12 C 62.71 131.20 63.24 129.05 63.67 127.32 C 65.38 120.38 66.34 117.14 68.54 110.84 C 69.53 108.01 70.57 105.25 71.93 101.89 C 74.71 95.01 79.73 85.52 84.63 77.88 C 85.32 76.81 86.27 75.32 86.74 74.58 C 87.56 73.29 88.23 72.35 92.46 66.51 C 95.89 61.76 102.53 53.64 106.24 49.67 C 106.69 49.17 107.49 48.30 108.01 47.71 C 110.52 44.89 121.87 33.60 123.61 32.20 C 127.30 29.24 130.72 27.52 137.59 25.16 C 139.19 24.62 141.57 23.80 142.87 23.36 C 144.18 22.91 145.48 22.44 145.79 22.30 C 147.31 21.64 154.38 19.50 156.44 19.08 C 157.88 18.78 158.18 18.79 161.21 19.32 C 162.34 19.51 163.88 19.75 164.62 19.85 C 166.22 20.05 169.16 21.01 169.52 21.46 C 170.23 22.33 169.70 23.37 168.34 23.77 C 167.73 23.95 167.26 23.96 164.27 23.90 C 159.19 23.79 157.51 24.08 154.66 25.55 C 152.33 26.75 152.55 27.35 155.42 27.74 C 156.38 27.86 157.31 28.00 157.48 28.04 C 161.09 28.86 165.22 31.25 165.22 32.52 C 165.22 34.35 162.61 34.34 156.80 32.51 C 156.26 32.34 155.68 32.30 153.48 32.30 C 149.90 32.31 148.75 32.58 145.78 34.21 C 143.83 35.26 141.90 35.91 139.02 36.51 C 135.70 37.18 135.08 37.47 133.52 38.98 C 131.27 41.17 125.17 49.89 120.74 57.25 C 113.71 68.93 107.63 80.96 103.66 91.05 C 101.86 95.62 100.14 100.18 99.44 102.25 C 98.58 104.77 97.09 109.43 96.57 111.14 C 96.31 112.06 95.92 113.34 95.72 113.98 C 95.27 115.44 94.65 117.88 94.20 119.86 C 94.01 120.69 93.76 121.73 93.62 122.18 C 93.49 122.63 93.30 123.45 93.20 124.00 C 93.09 124.55 92.91 125.34 92.78 125.77 C 92.46 126.89 91.63 130.45 91.30 132.18 C 91.14 133.00 90.88 134.33 90.71 135.15 C 90.01 138.64 89.13 143.77 88.56 147.77 C 88.46 148.43 88.28 149.55 88.15 150.26 C 87.39 154.49 88.22 157.68 90.09 157.67 C 91.67 157.67 94.73 154.48 99.17 148.18 C 99.99 147.04 101.07 145.55 101.60 144.86 C 102.12 144.18 102.91 143.16 103.34 142.60 C 106.90 137.89 114.76 130.41 120.76 126.00 C 125.00 122.88 124.86 122.98 129.24 120.23 C 137.56 115.00 149.30 110.29 157.75 108.77 C 161.44 108.12 161.78 108.08 165.45 108.08 C 172.35 108.06 176.37 109.30 179.71 112.48 C 184.92 117.45 183.93 124.11 177.04 130.28 C 173.03 133.87 169.43 136.32 163.38 139.56 C 160.27 141.23 150.27 146.26 148.50 147.02 C 142.62 149.61 137.73 152.01 132.25 155.00 C 127.81 157.43 126.81 158.11 126.81 158.68 C 126.81 159.23 126.90 159.27 131.13 160.22 C 141.10 162.47 153.70 167.31 163.86 172.81 C 171.48 176.95 180.62 182.67 184.89 185.98 C 185.44 186.41 187.14 187.71 188.66 188.86 C 191.64 191.14 194.48 193.40 195.96 194.72 C 196.48 195.18 197.60 196.15 198.46 196.89 C 200.77 198.91 205.84 203.65 207.72 205.58 C 219.70 217.85 223.84 224.48 223.20 230.43 C 222.89 233.32 222.17 234.41 218.98 236.81 C 215.96 239.08 214.96 239.60 212.94 239.99 C 207.86 240.97 204.69 241.20 200.32 240.89Z", "dot": [36.16, 133.37, 20.01]}, {"d": "M 199.41 240.94 C 194.42 240.70 190.18 240.15 186.42 239.23 C 185.34 238.96 184.27 238.72 184.03 238.67 C 182.11 238.33 177.62 236.63 174.31 235.01 C 165.65 230.74 160.15 225.69 149.68 212.38 C 143.89 205.01 140.08 200.47 136.79 197.02 C 126.32 186.03 115.85 179.24 104.94 176.36 C 104.67 176.28 103.73 176.15 102.86 176.05 C 96.94 175.36 92.87 175.97 88.87 178.13 C 81.54 182.09 75.89 190.30 71.52 203.37 C 70.32 206.97 68.69 213.36 68.42 215.49 C 68.35 216.06 68.11 217.52 67.87 218.73 C 67.65 219.94 67.37 221.60 67.27 222.40 C 66.07 231.29 62.00 235.20 52.21 236.84 C 48.46 237.46 48.24 237.49 45.05 237.76 C 43.41 237.88 41.23 238.08 40.22 238.18 C 33.21 238.88 25.23 238.23 20.87 236.59 C 16.55 234.97 15.31 231.80 17.92 229.01 C 19.20 227.64 20.72 226.63 24.96 224.35 C 34.05 219.46 37.89 215.37 41.96 206.30 C 43.87 202.02 46.53 194.07 48.05 188.03 C 48.28 187.15 48.73 185.39 49.06 184.11 C 49.82 181.27 51.04 175.92 51.55 173.35 C 51.69 172.67 51.93 171.49 52.11 170.71 C 52.27 169.94 52.58 168.32 52.76 167.10 C 52.96 165.89 53.23 164.43 53.37 163.86 C 53.50 163.30 53.72 162.11 53.87 161.23 C 54.00 160.36 54.20 159.33 54.30 158.95 C 54.40 158.57 54.67 157.13 54.91 155.77 C 55.46 152.49 55.90 150.02 56.73 145.57 C 57.10 143.56 57.49 141.32 57.60 140.62 C 57.71 139.91 57.96 138.56 58.14 137.62 C 58.33 136.67 58.56 135.50 58.63 134.99 C 58.71 134.48 58.91 133.55 59.06 132.92 C 59.22 132.27 59.47 131.07 59.60 130.23 C 59.75 129.39 59.99 128.21 60.16 127.60 C 60.33 126.99 60.51 126.13 60.58 125.69 C 60.66 125.25 60.90 124.13 61.14 123.19 C 61.36 122.24 61.67 121.01 61.80 120.43 C 63.34 113.62 67.03 101.33 69.33 95.35 C 72.02 88.37 75.64 80.67 78.73 75.43 C 83.50 67.29 87.71 61.40 93.86 54.25 C 98.15 49.24 104.95 42.22 110.13 37.41 C 111.31 36.34 115.17 33.13 117.09 31.65 C 123.45 26.74 130.28 23.24 137.67 21.11 C 138.84 20.76 139.90 20.52 142.99 19.86 C 147.43 18.93 156.72 19.11 160.08 20.19 C 165.18 21.82 166.77 24.52 164.24 27.23 C 162.49 29.11 158.93 30.52 149.71 33.03 C 149.38 33.13 148.30 33.48 147.33 33.82 C 136.08 37.77 131.84 41.65 121.09 57.86 C 112.73 70.44 106.41 82.64 100.24 98.04 C 98.05 103.53 93.69 115.90 93.01 118.60 C 92.94 118.90 92.65 119.84 92.40 120.68 C 91.39 123.94 91.13 124.83 90.74 126.37 C 90.51 127.24 90.08 128.86 89.78 129.98 C 89.47 131.09 89.11 132.49 88.97 133.09 C 88.84 133.70 88.56 134.85 88.37 135.67 C 86.95 141.34 85.85 147.11 85.56 150.47 C 85.10 155.56 88.13 157.97 91.91 155.53 C 92.86 154.92 93.78 153.98 95.74 151.63 C 96.55 150.65 97.61 149.42 98.09 148.88 C 98.56 148.34 99.39 147.34 99.92 146.68 C 101.28 144.97 108.01 138.27 109.96 136.68 C 114.37 133.09 117.39 130.94 121.27 128.61 C 128.51 124.26 132.94 121.94 141.09 118.17 C 156.09 111.24 159.07 108.97 164.03 100.68 C 168.25 93.63 170.72 91.26 174.43 90.68 C 179.25 89.93 183.17 95.73 183.98 104.78 C 185.18 118.27 179.38 129.87 167.27 138.20 C 164.24 140.29 158.75 143.32 155.53 144.69 C 154.96 144.93 153.82 145.41 153.02 145.77 C 150.59 146.81 144.27 149.27 141.34 150.30 C 139.82 150.84 136.87 151.87 134.79 152.61 C 126.29 155.60 118.93 158.77 118.03 159.84 C 117.23 160.80 117.81 161.07 121.29 161.41 C 122.75 161.54 124.60 161.80 125.39 161.97 C 126.19 162.12 127.36 162.35 128.01 162.45 C 132.66 163.25 140.78 165.83 146.17 168.24 C 161.25 174.98 174.53 184.73 186.80 198.06 C 189.93 201.47 190.91 202.64 197.88 211.39 C 204.58 219.82 208.04 222.66 216.88 227.06 C 224.54 230.86 226.31 232.37 226.30 235.12 C 226.29 238.18 223.74 239.38 214.93 240.51 C 211.95 240.89 203.46 241.12 199.41 240.94Z", "dot": [34.46, 133.33, 20.94]}, {"d": "M 200.28 239.83 C 194.22 239.18 188.49 237.37 182.76 234.31 C 179.38 232.50 178.04 231.43 176.15 229.01 C 174.40 226.76 174.22 226.44 169.28 216.62 C 160.63 199.44 157.49 194.44 151.00 187.61 C 149.70 186.24 148.41 184.86 148.14 184.56 C 147.51 183.85 143.60 180.58 141.69 179.18 C 136.73 175.52 131.30 172.74 126.00 171.16 C 116.99 168.48 108.97 169.78 103.00 174.89 C 99.54 177.85 96.62 184.31 95.95 190.51 C 95.24 196.98 95.37 210.20 96.27 222.19 C 96.80 229.26 96.33 231.37 94.08 232.04 C 93.32 232.27 90.25 232.30 88.41 232.10 C 87.76 232.04 84.38 231.92 80.90 231.84 C 67.76 231.55 61.31 231.35 60.78 231.19 C 58.92 230.65 58.68 229.41 59.75 226.03 C 60.75 222.89 61.22 221.35 61.48 220.30 C 61.63 219.73 61.83 219.01 61.95 218.69 C 62.06 218.37 62.33 217.36 62.54 216.43 C 62.74 215.51 63.02 214.29 63.17 213.72 C 63.42 212.66 63.52 212.21 64.54 206.95 C 65.75 200.71 66.60 195.42 67.05 191.37 C 67.12 190.72 67.38 188.77 67.62 187.05 C 67.86 185.34 68.12 183.28 68.19 182.51 C 68.32 180.99 68.94 176.06 69.04 175.74 C 69.07 175.63 69.18 174.67 69.29 173.61 C 69.40 172.54 69.57 171.04 69.68 170.25 C 70.01 167.69 70.78 158.48 71.23 151.68 C 71.35 149.98 71.49 147.87 71.56 146.99 C 71.63 146.13 71.69 144.81 71.69 144.05 C 71.68 143.31 71.74 141.88 71.80 140.88 C 71.87 139.86 72.00 137.88 72.07 136.46 C 72.15 135.05 72.32 132.92 72.45 131.75 C 72.59 130.59 72.79 128.56 72.91 127.24 C 73.02 125.92 73.21 124.34 73.32 123.70 C 73.42 123.06 73.65 121.66 73.81 120.60 C 74.69 114.84 77.35 102.96 78.77 98.41 C 80.46 92.98 81.01 91.35 82.27 87.90 C 83.62 84.20 86.35 77.52 87.19 75.84 C 87.45 75.34 87.78 74.62 87.94 74.23 C 88.51 72.89 93.43 63.52 94.51 61.72 C 95.85 59.49 100.75 51.79 101.34 50.95 C 102.58 49.22 104.70 46.23 105.49 45.11 C 106.45 43.75 108.36 41.28 110.30 38.89 C 111.14 37.86 112.37 36.32 113.06 35.47 C 113.74 34.62 114.82 33.35 115.47 32.64 C 116.11 31.94 117.09 30.84 117.66 30.19 C 121.42 25.87 126.36 21.14 127.83 20.44 C 130.56 19.14 132.26 19.19 135.21 20.64 C 138.55 22.31 142.36 25.21 146.25 29.08 C 149.42 32.24 151.74 34.99 153.72 37.93 C 157.31 43.26 157.01 45.53 152.02 50.70 C 150.81 51.95 149.24 53.67 148.53 54.54 C 147.82 55.40 146.47 56.94 145.52 57.98 C 144.58 59.01 143.38 60.38 142.86 61.03 C 142.34 61.68 141.45 62.72 140.90 63.35 C 140.34 63.98 139.34 65.16 138.69 65.97 C 138.03 66.79 137.02 68.04 136.43 68.75 C 135.85 69.46 135.05 70.47 134.66 71.01 C 134.26 71.54 133.56 72.43 133.08 73.00 C 131.94 74.37 129.65 77.46 127.53 80.48 C 126.59 81.83 125.57 83.26 125.28 83.64 C 124.33 84.89 122.18 88.16 118.58 93.77 C 117.09 96.09 113.56 102.85 110.93 108.42 C 109.70 111.02 107.77 115.69 106.51 119.11 C 106.03 120.42 105.38 122.14 105.06 122.92 C 104.45 124.42 103.33 127.76 102.31 131.10 C 101.98 132.21 101.55 133.63 101.34 134.27 C 100.47 137.08 99.93 139.17 98.59 144.97 C 96.95 152.12 97.48 155.20 100.31 154.94 C 101.87 154.80 104.25 152.77 106.61 149.59 C 108.14 147.52 111.30 141.81 112.19 139.49 C 112.75 138.03 115.31 133.46 116.87 131.10 C 118.38 128.84 122.02 125.13 124.59 123.23 C 130.73 118.68 139.03 115.96 148.92 115.24 C 155.92 114.74 167.38 117.61 175.06 121.80 C 180.06 124.51 181.00 125.37 181.16 127.33 C 181.33 129.45 180.40 130.57 176.10 133.37 C 175.35 133.87 174.00 134.76 173.09 135.36 C 172.19 135.95 170.93 136.75 170.29 137.12 C 169.65 137.48 168.52 138.16 167.77 138.62 C 165.41 140.08 160.38 142.69 158.03 143.68 C 157.33 143.99 156.39 144.38 155.97 144.57 C 153.92 145.46 151.45 146.37 147.17 147.81 C 141.71 149.66 141.58 149.73 141.77 150.50 C 141.86 150.88 142.22 151.03 143.80 151.35 C 147.72 152.14 155.43 154.53 158.75 155.96 C 171.64 161.55 181.01 167.64 191.31 177.18 C 201.56 186.65 210.36 198.49 216.72 211.40 C 223.70 225.56 224.99 231.69 221.87 235.79 C 219.44 238.97 209.55 240.83 200.28 239.83Z", "dot": [38.79, 151.62, 23.73]}], kPath=$('#kMorph'), kDot=$('#kDot'), kSlide=$('#kSlide'), kBtn=$$('#kSteps button');
+const F=window.flubber, IP=F?[F.interpolate(KM[0].d,KM[1].d,{maxSegmentLength:3}),F.interpolate(KM[1].d,KM[2].d,{maxSegmentLength:3})]:null;
+function setK(v){
+ const seg=Math.min(1,Math.floor(v)), t=v-seg, e=ease(t);
+ kPath.setAttribute('d',IP?IP[seg](e):KM[Math.round(v)].d);
+ const a=KM[seg].dot,b=KM[seg+1].dot;['cx','cy','r'].forEach((k,i)=>kDot.setAttribute(k,lerp(a[i],b[i],e).toFixed(2)));
+ kBtn.forEach((bt,i)=>bt.classList.toggle('on',i===Math.round(v)));
+}
+let kAnim=null;
+function animK(to,dur=1400){cancelAnimationFrame(kAnim);const from=+kSlide.value,t0=performance.now();
+ const step=n=>{const t=clamp((n-t0)/dur),v=lerp(from,to,ease(t));kSlide.value=v;setK(v);if(t<1)kAnim=requestAnimationFrame(step)};kAnim=requestAnimationFrame(step)}
+kSlide.addEventListener('input',()=>{cancelAnimationFrame(kAnim);setK(+kSlide.value)});
+kBtn.forEach(b=>b.addEventListener('click',()=>animK(+b.dataset.v)));
+setK(0);
+let kPlayed=false;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!kPlayed){kPlayed=true;if(RM){kSlide.value=2;setK(2)}else{animK(1,1500);setTimeout(()=>animK(2,1500),2300)}}}),{threshold:.5}).observe($('#refine .mo'));
+
+/* ---------- recall: Return → fully → to your → body., one word per scroll step ---------- */
+const seq=$('#seq'), cols=$$('#sCols .c'), fts=$$('#sFt span');
+function seqFrame(){
+ if(!near(seq))return;
+ const p=prog(seq), k=Math.min(3,Math.floor(p*4.2));
+ cols.forEach((c,i)=>{c.classList.toggle('on',i===k);c.classList.toggle('done',i<k)});
+ fts.forEach((f,i)=>f.classList.toggle('on',i===k));
+}
+
+/* ---------- after dark: the street's own colour, then a slow walk up to the poster ---------- */
+const night=$('#night'), nDusk=$('#nDusk'), nBB=$('#nBB'), nGlow=$('#nGlow'), nCap=$('#nCap'), nFade=$('#nFade');
+function nightFrame(){
+ const r=night.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+ const q=sm('night',clamp((innerHeight-r.top)/night.offsetHeight));
+ const d=ease(rng(q,.05,.3)), on=ease(rng(q,.2,.38));
+ nDusk.style.opacity=d;
+ const z=q<.4?.88+.12*ease(rng(q,0,.3)):1+(CFG.nz-1)*ease(rng(q,.4,.95));
+ nBB.style.transform=`scale(${z.toFixed(4)})`;
+ nBB.style.filter=`brightness(${.6+.4*on})`;
+ nGlow.style.opacity=on*.9*(1-rng(q,.5,.8));
+ nCap.style.opacity=rng(q,.3,.38)*(1-rng(q,.55,.62));
+ nFade.style.opacity=ease(rng(q,.86,.99));
+}
+
+/* ---------- the K at the end giggles when touched ---------- */
+const finK=$('#finK');
+const giggle=()=>{finK.classList.remove('g');void finK.offsetWidth;finK.classList.add('g')};
+finK.addEventListener('pointerdown',giggle);finK.addEventListener('mouseenter',giggle);
+// water: the photo itself is displaced by rings spreading from where the pointer enters
+(()=>{if(RM)return;
+ const N=256,cv=document.createElement('canvas');cv.width=cv.height=N;const cx=cv.getContext('2d'),id=cx.createImageData(N,N);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=(x+.5)/N*2-1,dy=(y+.5)/N*2-1,r=Math.hypot(dx,dy),i=(y*N+x)*4;
+  let a=0;if(r<1&&r>0.001){const env=Math.pow(1-r,1.4)*Math.min(1,r*6);a=Math.sin(r*Math.PI*7)*env}
+  id.data[i]=128+127*a*(r?dx/r:0);id.data[i+1]=128+127*a*(r?dy/r:0);id.data[i+2]=128;id.data[i+3]=255}
+ cx.putImageData(id,0,0);const MAP=cv.toDataURL();
+ const NS='http://www.w3.org/2000/svg',host=document.createElementNS(NS,'svg');host.setAttribute('width',0);host.setAttribute('height',0);host.style.position='absolute';host.setAttribute('aria-hidden','true');document.body.appendChild(host);
+ let n=0;const T=[];
+ const add=(el,o={})=>{if(!el)return;const sc=o.s||34,pad=o.pad||0,fid='water'+(n++),fl=document.createElementNS(NS,'filter');
+  fl.setAttribute('id',fid);fl.setAttribute('filterUnits','userSpaceOnUse');fl.setAttribute('primitiveUnits','userSpaceOnUse');fl.setAttribute('color-interpolation-filters','sRGB');
+  const fi=document.createElementNS(NS,'feImage');fi.setAttribute('href',MAP);fi.setAttribute('preserveAspectRatio','none');fi.setAttribute('result','r');
+  const ff=document.createElementNS(NS,'feFlood');ff.setAttribute('flood-color','rgb(128,128,128)');ff.setAttribute('result','n');
+  const fc=document.createElementNS(NS,'feComposite');fc.setAttribute('in','r');fc.setAttribute('in2','n');fc.setAttribute('operator','over');fc.setAttribute('result','c');
+  const fb=document.createElementNS(NS,'feGaussianBlur');fb.setAttribute('in','c');fb.setAttribute('result','m');
+  const fd=document.createElementNS(NS,'feDisplacementMap');fd.setAttribute('in','SourceGraphic');fd.setAttribute('in2','m');fd.setAttribute('xChannelSelector','R');fd.setAttribute('yChannelSelector','G');fd.setAttribute('scale','0');
+  fl.append(ff,fi,fc,fb,fd);host.appendChild(fl);
+  const st={el,t0:-1e4,px:0,py:0,raf:0,lx:-1e3,ly:-1e3,inside:false};
+  const run=now=>{const W=el.offsetWidth,H=el.offsetHeight,t=Math.min(1,(now-st.t0)/(o.d||1900)),M=Math.max(W,H);
+   const size=lerp(M*.35,M*2.6,1-Math.pow(1-t,2.2)),px=W*pad,py=H*pad;
+   fl.setAttribute('x',-px);fl.setAttribute('y',-py);fl.setAttribute('width',W+2*px);fl.setAttribute('height',H+2*py);
+   fi.setAttribute('x',st.px-size/2);fi.setAttribute('y',st.py-size/2);fi.setAttribute('width',size);fi.setAttribute('height',size);
+   fb.setAttribute('stdDeviation',(size/N*1.6).toFixed(2));fd.setAttribute('scale',(sc*Math.pow(1-t,1.7)*Math.min(1,t*7)).toFixed(2));
+   if(t<1)st.raf=requestAnimationFrame(run);else{el.style.filter='';st.raf=0}};
+  st.drop=(x,y,r)=>{st.px=(x-r.left)*el.offsetWidth/r.width;st.py=(y-r.top)*el.offsetHeight/r.height;st.lx=x;st.ly=y;st.t0=performance.now();el.style.filter=`url(#${fid})`;if(!st.raf)st.raf=requestAnimationFrame(run)};
+  T.push(st)};
+ $$('.mood figure img').forEach(i=>add(i));
+ add($('#hFig img'),{s:30,pad:.08});            // landing: the handstand
+ add($('#hPlate'),{s:30});                      // the dancer plate (photo + drawn lines)
+ add($('#feel .frame'),{s:38});                 // the class photo / spotlight
+ $$('.tag .posters img').forEach(i=>add(i,{s:30}));
+ add($('#nBB img'),{s:30});                     // billboard
+ add($('#finK'),{s:12,pad:.15,d:1700});         // the closing lockup
+ const vis=el=>!el.checkVisibility||el.checkVisibility({opacityProperty:true,visibilityProperty:true});
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY,now=performance.now();
+  for(const st of T){const r=st.el.getBoundingClientRect();const inn=x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom&&r.width>0;
+   if(inn&&!st.inside){if(vis(st.el))st.drop(x,y,r)}
+   else if(inn&&now-st.t0>900&&Math.hypot(x-st.lx,y-st.ly)>140&&vis(st.el))st.drop(x,y,r);
+   st.inside=inn}},{passive:true});
+ let td=null;addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')td={x:e.clientX,y:e.clientY,t:performance.now()}},{passive:true});
+ addEventListener('pointerup',e=>{if(!td||e.pointerType==='mouse')return;const x=e.clientX,y=e.clientY,ok=Math.hypot(x-td.x,y-td.y)<12&&performance.now()-td.t<600;td=null;if(!ok)return;
+  for(const st of T){const r=st.el.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom&&r.width>0&&vis(st.el))st.drop(x,y,r)}},{passive:true});
+ })();
+let gT;finK.addEventListener('animationend',()=>{clearTimeout(gT);gT=setTimeout(()=>finK.classList.remove('g'),60)});
+
+/* ---------- reveals ---------- */
+$$('main section:not(.hero) figure').forEach(f=>{if(!f.closest('.mood,.feel,.night,.mo'))f.classList.add('rv')});
+$$('.mood figure').forEach((f,i)=>{f.classList.add('rv');f.style.transitionDelay=(i%3)*.08+'s'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+$$('.rv').forEach(e=>io.observe(e)); io.observe(feel);
+const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.35});
+[$('.kk .draw')].forEach(e=>e&&io2.observe(e));
+
+/* ---------- loop ---------- */
+if(RM){cols.forEach(c=>c.classList.add('on'));$$('.rv').forEach(e=>e.classList.add('in'));feel.classList.add('in');fA.style.opacity=1;return}
+let raf=0;
+function frame(){raf=0;settling=false;heroFrame();barFrame();seqFrame();const fl=feelFrame();nightFrame();if(settling||fl||Math.abs(angV)>.02||Math.abs(vel)>.05)req()}
+const req=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',()=>{layout();req()});
+const go=()=>{layout();frame()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(go);
+if(base.complete)go();else base.addEventListener('load',go);
+})();
+</script>
+
+</body>
+</html>
